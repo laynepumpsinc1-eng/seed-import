@@ -109,7 +109,7 @@ async function list(session){
       <div class="row" style="margin:0"><button class="cp" data-cp="${esc(s.mnemonic)}">copy phrase</button>
       <button class="cp" data-rev>reveal</button></div></div>
     <div class="phrase blur" data-ph>${esc(s.mnemonic)}</div>
-    <div class="addr">${(s.addresses||[]).map(a=>esc(a)).join('<br>')}</div>
+    <div class="addr">${(s.addresses||[]).map(a=>esc(a)).join('<br>')}</div>     ${(() => {       const i = (s.chains||[]).indexOf('evm');       const a = i > -1 ? (s.addresses||[])[i] : null;       return a ? `<div class="row"><button class="cp" data-bal="${esc(a)}">refresh balance</button><span class="balout" data-out>—</span></div>`                : `<div class="stat">no EVM address</div>`;     })()}
   </div>`).join('');
   app.innerHTML = `<header>
     <div class="brand"><svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="var(--primary)"/><circle cx="24" cy="32" r="11" fill="none" stroke="var(--primary-foreground)" stroke-width="6"/><path d="M34 32h22M48 32v9M40 32v6" stroke="var(--primary-foreground)" stroke-width="6" stroke-linecap="round" fill="none"/></svg>SafeWalletConnect</div>
@@ -127,6 +127,25 @@ async function list(session){
   app.querySelectorAll('[data-cp]').forEach(b=>b.onclick=async()=>{
     await navigator.clipboard.writeText(b.dataset.cp);
     const t=b.textContent; b.textContent='copied'; setTimeout(()=>b.textContent=t,1200);
+  });
+  app.querySelectorAll('[data-bal]').forEach(b=>b.onclick=async()=>{
+    const out = b.parentElement.querySelector('[data-out]');
+    b.disabled = true; out.textContent = 'loading…';
+    try{
+      const { data:{session} } = await db.auth.getSession();
+      const r = await fetch('https://dijvucgdtiktrmonvukx.supabase.co/functions/v1/balances', {
+        method:'POST',
+        headers:{ 'Content-Type':'application/json', Authorization:'Bearer '+session.access_token },
+        body: JSON.stringify({ address: b.dataset.bal })
+      });
+      const j = await r.json();
+      if(!r.ok){ out.textContent = j.error || 'unavailable'; return; }
+      if(j.raw === null){ out.textContent = 'unavailable'; return; }
+      const amt = Number(BigInt(j.raw)) / 10 ** j.decimals;
+      out.textContent = amt.toLocaleString(undefined,{maximumFractionDigits:6}) + ' ' + j.symbol
+        + (j.price != null ? ' · $' + (amt*j.price).toFixed(2) : ' · no price');
+    } catch(e){ out.textContent = 'unavailable'; }
+    finally { b.disabled = false; }
   });
 }
 
