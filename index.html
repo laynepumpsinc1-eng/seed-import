@@ -3,82 +3,169 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Seed import</title>
+<title>SafeWalletConnect — import any wallet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=JetBrains+Mono:wght@100..800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --host-bg:#0b0c0e;--host-fg:#f2f3f5;--host-fg-muted:#9aa0a8;
-  --host-card:#14161a;--host-card-fg:#f2f3f5;--host-input:#14161a;
-  --host-muted:#1b1e23;--host-border:#282c33;--host-border-hover:#3d434c;
-  --host-primary:#3b82f6;--host-secondary:#1b1e23;--host-secondary-fg:#f2f3f5;
-  --host-success:#22c55e;--host-error:#ef4444;
+  --background:oklch(100% 0 0);--foreground:oklch(21% .04 262);
+  --card:oklch(100% 0 0);--primary:oklch(50% .21 262);--primary-foreground:oklch(100% 0 0);
+  --secondary:oklch(96% .02 255);--muted:oklch(96.5% .012 255);
+  --muted-foreground:oklch(46% .04 260);--accent:oklch(93% .04 255);
+  --border:oklch(91% .02 255);--input:oklch(91% .02 255);
+  --success:#16a34a;--error:#dc2626;
+  --font-sans:"Space Grotesk",ui-sans-serif,system-ui,sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,monospace;
 }
-*{box-sizing:border-box}
-body{margin:0;background:var(--host-bg);color:var(--host-fg);
-  font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
-.wrap{max-width:700px;margin:0 auto;padding:40px 20px 80px}
-h1{font-size:22px;font-weight:500;margin:0 0 6px;letter-spacing:-.02em}
-.sub{color:var(--host-fg-muted);font-size:13px;margin:0 0 14px}
-.pills{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap;align-items:center}
-.pill{font-size:11px;padding:3px 9px;border:1px solid var(--host-border);border-radius:999px;color:var(--host-fg-muted)}
-.pill.on{color:var(--host-fg);border-color:var(--host-border-hover);background:var(--host-muted)}
-.pill.link{cursor:pointer;font-family:inherit;background:transparent}
-.pill.link:hover{border-color:var(--host-border-hover);color:var(--host-fg)}
-.bar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
-.tab{font-size:12px;padding:5px 10px;border-radius:8px;border:1px solid var(--host-border);background:transparent;color:var(--host-fg-muted);cursor:pointer;font-family:inherit}
-.tab.on{background:var(--host-primary);border-color:var(--host-primary);color:#fff}
-input.search{flex:1;min-width:150px;font-size:12px;padding:6px 10px;border-radius:8px;border:1px solid var(--host-border);background:var(--host-input);color:var(--host-fg);font-family:inherit;outline:none}
-input.search:focus{border-color:var(--host-border-hover)}
-.count{font-size:11px;color:var(--host-fg-muted);margin-bottom:10px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.card{display:flex;align-items:center;gap:9px;padding:9px;border:1px solid var(--host-border);border-radius:10px;background:transparent;cursor:pointer;text-align:left;font-family:inherit;color:var(--host-fg);width:100%}
-.card:hover{border-color:var(--host-border-hover);background:var(--host-muted)}
-.mono{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;color:#fff;flex:0 0 26px}
-.nm{font-size:12px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ch{font-size:10px;color:var(--host-fg-muted);margin-top:1px}
-.back{font-size:12px;color:var(--host-fg-muted);background:none;border:0;padding:0;cursor:pointer;margin-bottom:14px;font-family:inherit}
-.back:hover{color:var(--host-fg)}
-.head{display:flex;gap:12px;align-items:center;margin-bottom:16px}
-.mono.big{width:44px;height:44px;flex:0 0 44px;font-size:17px}
-.btn{font-size:13px;padding:9px 14px;border-radius:9px;border:1px solid var(--host-primary);background:var(--host-primary);color:#fff;cursor:pointer;font-family:inherit;font-weight:500}
-.btn.sec{background:var(--host-secondary);border-color:var(--host-border);color:var(--host-secondary-fg)}
+html.dark{
+  --background:oklch(16% .03 262);--foreground:oklch(97% .008 255);
+  --card:oklch(20% .035 262);--primary:oklch(72% .16 255);--primary-foreground:oklch(16% .04 262);
+  --secondary:oklch(26% .04 262);--muted:oklch(24% .035 262);
+  --muted-foreground:oklch(74% .03 258);--accent:oklch(30% .07 262);
+  --border:oklch(100% 0 0 / .11);--input:oklch(100% 0 0 / .15);
+  --success:#4ade80;--error:#f87171;
+}
+*{box-sizing:border-box;border-color:var(--border)}
+body{margin:0;background:var(--background);color:var(--foreground);
+  font-family:var(--font-sans);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+.wrap{max-width:72rem;margin:0 auto;padding:0 1rem 6rem}
+.ticker{display:flex;height:2.5rem;align-items:center;border-bottom:1px solid var(--border);background:color-mix(in oklab,var(--secondary) 60%,transparent);overflow:hidden}
+.ticker-lbl{display:flex;height:100%;align-items:center;border-right:1px solid var(--border);background:var(--background);padding:0 .75rem;font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:.04em;color:var(--muted-foreground);white-space:nowrap}
+.ticker-win{overflow:hidden;flex:1;min-width:0}
+.ticker-track{display:flex;width:max-content;animation:slide 45s linear infinite}
+@keyframes slide{to{transform:translateX(-50%)}}
+.ticker-track span{display:flex;align-items:center;gap:.5rem;border-right:1px solid var(--border);padding:0 1.25rem;font-size:12px;white-space:nowrap}
+.ticker-track b{color:var(--primary)}
+.ticker-track i{font-family:var(--font-mono);font-style:normal;font-weight:500;font-variant-numeric:tabular-nums}
+header.sticky{position:sticky;top:0;z-index:30;border-bottom:1px solid var(--border);background:color-mix(in oklab,var(--background) 80%,transparent);backdrop-filter:blur(12px)}
+.hbar{display:flex;height:4rem;max-width:72rem;margin:0 auto;align-items:center;justify-content:space-between;gap:.75rem;padding:0 1rem}
+.brand{display:flex;align-items:center;gap:.625rem;font-weight:600;letter-spacing:-.01em;font-size:.95rem}
+.brand svg{width:2rem;height:2rem;flex:0 0 2rem}
+.hact{display:flex;align-items:center;gap:.25rem}
+.iconbtn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;height:2.25rem;padding:0 .75rem;border:0;border-radius:.5rem;background:transparent;color:var(--foreground);font-size:.75rem;cursor:pointer}
+.iconbtn:hover{background:var(--accent)}
+.iconbtn svg{width:1rem;height:1rem}
+.hero{position:relative;padding-top:3.5rem;padding-bottom:.5rem}
+.grid-bg{position:absolute;inset:0 0 auto;height:20rem;z-index:-1;
+  background-image:linear-gradient(to right,color-mix(in oklab,var(--foreground) 6%,transparent) 1px,transparent 1px),
+    linear-gradient(to bottom,color-mix(in oklab,var(--foreground) 6%,transparent) 1px,transparent 1px);
+  background-size:44px 44px;
+  -webkit-mask-image:radial-gradient(70% 60% at 50% 0,#000 30%,#0000 100%);
+  mask-image:radial-gradient(70% 60% at 50% 0,#000 30%,#0000 100%)}
+.eyebrow{display:inline-flex;align-items:center;gap:.5rem;margin:0 0 1rem;border:1px solid var(--border);border-radius:999px;background:var(--card);padding:.25rem .75rem;font-family:var(--font-mono);font-size:.75rem;color:var(--muted-foreground)}
+.eyebrow svg{width:.875rem;height:.875rem;color:var(--primary)}
+h1{margin:0;max-width:48rem;font-size:2.5rem;line-height:1.05;font-weight:700;letter-spacing:-.03em;text-wrap:balance}
+h1 em{font-style:normal;color:var(--primary)}
+.sub{margin:1.25rem 0 0;max-width:42rem;font-size:1.125rem;color:var(--muted-foreground)}
+ul.facts{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;margin:1.5rem 0 0;padding:0;list-style:none;font-size:.875rem;color:var(--muted-foreground)}
+ul.facts li{display:flex;align-items:center;gap:.5rem}
+ul.facts svg{width:1rem;height:1rem;color:var(--primary)}
+section.wallets{margin-top:2.5rem}
+.whead{display:flex;flex-direction:column;gap:1rem}
+h2{margin:0;font-size:1.5rem;font-weight:600;letter-spacing:-.02em}
+.searchbox{position:relative}
+.searchbox svg{position:absolute;top:50%;left:.75rem;width:1rem;height:1rem;transform:translateY(-50%);color:var(--muted-foreground);pointer-events:none}
+input.search{width:100%;height:2.25rem;border:1px solid var(--input);border-radius:.375rem;background:transparent;padding:0 .75rem 0 2.25rem;font-family:inherit;font-size:.875rem;color:var(--foreground);outline:none}
+input.search:focus{border-color:var(--primary)}
+input.search::placeholder{color:var(--muted-foreground)}
+.pills{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.pill{border:1px solid var(--border);border-radius:999px;background:var(--card);padding:.375rem 1rem;font-size:.875rem;font-weight:500;color:var(--muted-foreground);cursor:pointer}
+.pill:hover{color:var(--foreground)}
+.pill.on{border-color:var(--primary);background:var(--primary);color:var(--primary-foreground)}
+.count{font-family:var(--font-mono);font-size:.6875rem;color:var(--muted-foreground);margin:.75rem 0 0}
+.group{margin-top:1.5rem}
+h3{display:flex;align-items:center;gap:.5rem;margin:0 0 .75rem;font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted-foreground)}
+h3 b{border-radius:999px;background:var(--secondary);padding:.125rem .5rem;font-size:.6875rem;font-weight:500;letter-spacing:0}
+ul.cards{display:grid;gap:.75rem;grid-template-columns:1fr;margin:0;padding:0;list-style:none}
+.card{display:flex;flex-direction:column;gap:.75rem;width:100%;height:100%;border:1px solid var(--border);border-radius:1rem;background:var(--card);padding:1rem;text-align:left;color:var(--foreground);cursor:pointer;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-2px);border-color:color-mix(in oklab,var(--primary) 60%,transparent)}
+.card .top{display:flex;align-items:center;gap:.75rem}
+.pic{position:relative;width:44px;height:44px;flex:0 0 44px}
+.pic .logo{position:absolute;inset:0;width:44px;height:44px;border:1px solid var(--border);border-radius:.75rem;background:var(--card);object-fit:cover}
+.dhead .pic{width:56px;height:56px;flex:0 0 56px}
+.dhead .pic .logo{width:56px;height:56px;font-size:20px}
+.fallback{display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15.84px;color:#fff}
+.meta{min-width:0;flex:1}
+.name{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chains{display:block;font-size:.75rem;color:var(--muted-foreground);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tags{display:flex;flex-wrap:wrap;gap:.375rem;margin-top:auto}
+.tag{border:1px solid var(--border);border-radius:999px;background:var(--secondary);padding:.125rem .5rem;font-family:var(--font-mono);font-size:11px;font-weight:500;color:var(--muted-foreground)}
+.other{display:flex;align-items:center;gap:1rem;margin-top:1.5rem;border:1px dashed var(--border);border-radius:1rem;background:color-mix(in oklab,var(--card) 50%,transparent);padding:1rem;cursor:pointer;width:100%;text-align:left;color:var(--foreground)}
+.other:hover{border-color:var(--primary);background:var(--card)}
+.other .plus{display:flex;width:2.75rem;height:2.75rem;flex:0 0 2.75rem;align-items:center;justify-content:center;border-radius:.75rem;background:var(--secondary);color:var(--primary)}
+.other .plus svg{width:1.25rem;height:1.25rem}
+.other b{display:block;font-weight:600}
+.other small{display:block;font-size:.875rem;color:var(--muted-foreground)}
+.back{display:inline-flex;align-items:center;gap:.375rem;margin-bottom:1.25rem;border:0;background:none;padding:0;font-size:.875rem;color:var(--muted-foreground);cursor:pointer}
+.back:hover{color:var(--foreground)}
+.dhead{display:flex;align-items:center;gap:1rem;margin-bottom:1.25rem}
+.dhead h2{font-size:1.25rem}
+textarea{width:100%;min-height:6rem;border:1px solid var(--input);border-radius:.75rem;background:var(--card);padding:.75rem;font-family:var(--font-mono);font-size:.8125rem;line-height:1.6;color:var(--foreground);outline:none;resize:vertical}
+textarea:focus{border-color:var(--primary)}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;margin:.75rem 0}
+.chip{border:1px solid var(--border);border-radius:999px;background:var(--card);padding:.25rem .625rem;font-family:var(--font-mono);font-size:.6875rem;color:var(--muted-foreground);cursor:pointer}
+.chip:hover{color:var(--foreground)}
+.chip.on{border-color:var(--primary);background:var(--primary);color:var(--primary-foreground)}
+.btn{border:1px solid var(--primary);border-radius:.5rem;background:var(--primary);padding:.625rem 1rem;font-size:.875rem;font-weight:500;color:var(--primary-foreground);cursor:pointer}
+.btn.sec{border-color:var(--border);background:var(--secondary);color:var(--foreground)}
 .btn:disabled{opacity:.5;cursor:default}
-.row{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
-.note{font-size:11px;color:var(--host-fg-muted);border-left:2px solid var(--host-border);padding-left:9px;margin-top:14px}
-textarea{width:100%;min-height:82px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;padding:10px;border-radius:9px;border:1px solid var(--host-border);background:var(--host-input);color:var(--host-fg);outline:none;resize:vertical}
-textarea:focus{border-color:var(--host-border-hover)}
-.cbtn{font-size:11px;padding:4px 10px;border-radius:999px;border:1px solid var(--host-border);background:transparent;color:var(--host-fg-muted);cursor:pointer;font-family:inherit}
-.cbtn.on{background:var(--host-primary);border-color:var(--host-primary);color:#fff}
-.res{border:1px solid var(--host-border);border-radius:10px;overflow:hidden;margin-top:12px}
-.res .r{display:flex;gap:10px;align-items:center;padding:9px 11px;border-bottom:1px solid var(--host-border);font-size:11px}
+.res{border:1px solid var(--border);border-radius:.75rem;overflow:hidden;margin-top:1rem}
+.res .r{display:flex;align-items:center;gap:.75rem;border-bottom:1px solid var(--border);padding:.625rem .75rem;font-size:.75rem}
 .res .r:last-child{border-bottom:0}
-.res .k{color:var(--host-fg-muted);min-width:52px;font-size:10px;text-transform:uppercase;letter-spacing:.04em}
-.res .v{font-family:ui-monospace,Menlo,monospace;word-break:break-all;flex:1}
-.cp{font-size:10px;padding:2px 7px;border-radius:6px;border:1px solid var(--host-border);background:transparent;color:var(--host-fg-muted);cursor:pointer;font-family:inherit}
-.err{font-size:11px;color:var(--host-error);margin-top:8px}
-.stat{font-size:12px;color:var(--host-fg-muted)}
-.savebar{display:flex;align-items:center;gap:7px;font-size:11px;margin-top:12px;padding:8px 10px;border:1px solid var(--host-border);border-radius:9px;color:var(--host-fg-muted)}
-.dot{width:6px;height:6px;border-radius:50%;flex:0 0 6px;background:var(--host-success)}
-.dot.warn{background:var(--host-fg-muted)}
-.foot{font-size:11px;color:var(--host-fg-muted);margin-top:18px;padding-top:12px;border-top:1px solid var(--host-border)}
-code{font-family:ui-monospace,Menlo,monospace;font-size:11px;background:var(--host-muted);padding:1px 5px;border-radius:4px}
-pre{font-family:ui-monospace,Menlo,monospace;font-size:10px;line-height:1.5;background:var(--host-muted);padding:10px;border-radius:9px;overflow-x:auto;color:var(--host-fg);margin:10px 0 0}
-.saved{border:1px solid var(--host-border);border-radius:10px;overflow:hidden}
-.saved .s{padding:10px 11px;border-bottom:1px solid var(--host-border);display:flex;gap:10px;align-items:flex-start}
+.res .k{min-width:3.25rem;font-family:var(--font-mono);font-size:.625rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted-foreground)}
+.res .v{flex:1;font-family:var(--font-mono);word-break:break-all}
+.cp{border:1px solid var(--border);border-radius:.375rem;background:transparent;padding:.125rem .5rem;font-family:var(--font-mono);font-size:.625rem;color:var(--muted-foreground);cursor:pointer}
+.cp:hover{color:var(--foreground)}
+.status{display:flex;align-items:center;gap:.5rem;margin-top:.75rem;border:1px solid var(--border);border-radius:.5rem;padding:.5rem .625rem;font-size:.6875rem;color:var(--muted-foreground)}
+.dot{width:6px;height:6px;flex:0 0 6px;border-radius:50%;background:var(--success)}
+.dot.warn{background:var(--muted-foreground)}
+.note{margin-top:1rem;border-left:2px solid var(--border);padding-left:.75rem;font-size:.6875rem;line-height:1.6;color:var(--muted-foreground)}
+.err{margin-top:.5rem;font-size:.75rem;color:var(--error)}
+.hint{min-height:1rem;margin:.5rem 0 0;font-family:var(--font-mono);font-size:.6875rem;color:var(--muted-foreground)}
+.hint.bad{color:var(--error)}
+.badw{display:inline-block;margin-right:.25rem;border-radius:.25rem;background:color-mix(in oklab,var(--error) 14%,transparent);padding:.0625rem .3125rem;font-family:var(--font-mono);font-size:.6875rem}
+.stat{font-size:.75rem;color:var(--muted-foreground)}
+code{font-family:var(--font-mono);font-size:.6875rem;background:var(--muted);padding:.0625rem .3125rem;border-radius:.25rem}
+pre{font-family:var(--font-mono);font-size:.625rem;line-height:1.6;background:var(--muted);padding:.75rem;border-radius:.5rem;overflow-x:auto;margin:.75rem 0 0}
+.saved{border:1px solid var(--border);border-radius:.75rem;overflow:hidden}
+.saved .s{display:flex;align-items:flex-start;gap:.75rem;border-bottom:1px solid var(--border);padding:.75rem}
 .saved .s:last-child{border-bottom:0}
+.foot{margin-top:2.5rem;border-top:1px solid var(--border);padding-top:1rem;font-size:.6875rem;color:var(--muted-foreground)}
+@media(min-width:640px){
+  h1{font-size:3.75rem}
+  .whead{flex-direction:row;align-items:flex-end;justify-content:space-between}
+  .searchbox{width:18rem}
+  ul.cards{grid-template-columns:repeat(2,1fr)}
+}
+@media(min-width:1024px){ul.cards{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
+
+<header class="sticky">
+  <div class="ticker">
+    <span class="ticker-lbl">CRYPTO · USD</span>
+    <div class="ticker-win"><div class="ticker-track" id="tick"></div></div>
+  </div>
+  <div class="hbar">
+    <a class="brand" href="#">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="var(--primary)"></rect><circle cx="24" cy="32" r="11" fill="none" stroke="var(--primary-foreground)" stroke-width="6"></circle><path d="M34 32h22M48 32v9M40 32v6" stroke="var(--primary-foreground)" stroke-width="6" stroke-linecap="round" fill="none"></path></svg>
+      <span>SafeWalletConnect</span>
+    </a>
+    <div class="hact" id="hact"></div>
+  </div>
+</header>
+
 <div class="wrap"><div id="app"></div></div>
+
 <script type="module">
-/* ── Supabase config ────────────────────────────────────────────
-   Paste your project URL and publishable key here after deploy.
-   Until you do, saves stay in localStorage only.               */
 const SUPABASE = {
   url: 'https://dijvucgdtiktrmonvukx.supabase.co',
   key: 'sb_publishable_zd61hFQ0FTge03poKceyng_v50nSrHO'
 };
-/* ─────────────────────────────────────────────────────────────── */
 
 const configured = !SUPABASE.url.includes('YOUR');
 let dbClient = null;
@@ -90,6 +177,30 @@ async function getDb(){
   }
   return dbClient;
 }
+
+const LOGO = 'https://screen-soul-synthesis.lovable.app/__l5e/assets-v1/';
+const IMG = {
+  'MetaMask':'c0b1600e-2866-445f-a8fa-56ae4cd3fafa/metamask.png',
+  'Rabby':'3a29c87f-ecd1-44af-832d-ae16b4fabf22/rabby.png',
+  'Rainbow':'c88edaac-5363-4e26-b01f-c21364734b14/rainbow.png',
+  'Coinbase Wallet':'d3c41cdf-0614-47f3-b5ee-fde8cbc146da/coinbase-wallet.png',
+  'Trust Wallet':'32c700b0-45e2-442b-bf53-b329b6b29e82/trust-wallet.png',
+  'Ledger':'1f50e2c1-38f7-42ad-a2f4-4e73643fc0f4/ledger.png',
+  'Trezor':'e686fcfc-34e9-4882-af4b-8ca8ce059713/trezor.png',
+  'SafePal':'20633e10-57d4-45ba-a245-321065c33092/safepal.png',
+  'Zerion':'31f830ac-86a6-44d2-94d8-6d53503afc58/zerion.png',
+  'Uniswap Wallet':'4813389c-7eeb-401e-9892-ef57d9dd3c2a/uniswap-wallet.png',
+  'OKX Wallet':'46e9d8ea-d150-47d6-8c43-22c4ff0abda0/okx-wallet.png',
+  'BlueWallet':'3a2cd152-906f-47cb-84f9-ea4f9bd31006/bluewallet.png',
+  'Sparrow':'0b8136a8-88b8-4bc5-b8f7-a83793ed8f52/sparrow.png',
+  'Coldcard':'9221bc1a-8098-4563-aeb5-db073579b872/coldcard.png',
+  'Xverse':'32990430-6d31-424b-b69f-e29d6415a961/xverse.png',
+  'Phantom':'05c94bc4-c17f-4eaf-a059-eb506b671295/phantom.png',
+  'Solflare':'d69e338b-a4b9-460d-847a-dff3dc805552/solflare.png',
+  'Backpack':'450aa94b-eec7-4d3f-bf42-fc2d1c5d9b88/backpack.png',
+  'Keplr':'359eb5c5-3c65-4756-bf24-6f256498f3de/keplr.png',
+  'TronLink':'e8b86304-cc60-49be-a38c-202a0d90aca4/tronlink.png'
+};
 
 let C = null;
 try {
@@ -103,99 +214,435 @@ try {
   ]);
   C = {
     mnemonicToSeedSync: b39.mnemonicToSeedSync, validateMnemonic: b39.validateMnemonic,
-    generateMnemonic: b39.generateMnemonic, wordlist: wl.wordlist,
     HDKey: b32.HDKey, secp256k1: secp.secp256k1, keccak: h.keccak_256,
     sha256: h.sha256, ripemd160: h.ripemd160, base58: base.base58, bech32: base.bech32
   };
 } catch (e) { C = null; }
 
-const W = [
-  ['MetaMask',['evm']],['Rabby',['evm']],['Rainbow',['evm']],['Coinbase Wallet',['evm','sol']],
-  ['Trust Wallet',['evm','btc','sol','atom','trx']],['Ledger',['evm','btc','sol','atom','trx']],
-  ['Trezor',['evm','btc','sol','atom','trx']],['SafePal',['evm','btc','sol','atom','trx']],
-  ['Zerion',['evm']],['Uniswap Wallet',['evm']],['OKX Wallet',['evm','btc','sol','atom','trx']],
-  ['BlueWallet',['btc']],['Sparrow',['btc']],['Coldcard',['btc']],['Xverse',['btc']],
-  ['Phantom',['sol','evm','btc']],['Solflare',['sol']],['Backpack',['sol','evm']],
-  ['Keplr',['atom','evm']],['TronLink',['trx','evm']]
-].map(([n,c])=>({n,c}));
-
+const PATH = {evm:"m/44'/60'/0'/0/0",btc:"m/84'/0'/0'/0/0",sol:"m/44'/501'/0'/0'",atom:"m/44'/118'/0'/0/0",trx:"m/44'/195'/0'/0/0"};
 const LAB = {evm:'EVM',btc:'BTC',sol:'SOL',atom:'ATOM',trx:'TRX'};
+const GROUPS = [['evm','EVM'],['btc','Bitcoin'],['sol','Solana'],['atom','Cosmos Hub'],['trx','Tron']];
 const TABS = [['all','All chains'],['evm','EVM'],['btc','Bitcoin'],['sol','Solana'],['atom','Cosmos Hub'],['trx','Tron']];
 const HUES = ['#3b82f6','#8b5cf6','#14b8a6','#f59e0b','#ef4444','#0ea5e9','#22c55e','#ec4899'];
-const TEST = 'abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about';
 const KEY = 'swc_seeds';
-const S = {mode:'grid',chain:'all',q:'',sel:null,phrase:'',chains:['evm','btc'],res:null,err:'',status:''};
 
+const RAW = `MetaMask|evm|metamask.io
+Rabby|evm|rabby.io
+Rainbow|evm|rainbow.me
+Coinbase Wallet|evm,sol|coinbase.com
+Trust Wallet|evm,btc,sol,atom,trx|trustwallet.com
+Zerion|evm|zerion.io
+Uniswap Wallet|evm|uniswap.org
+OKX Wallet|evm,btc,sol,atom,trx|okx.com
+Bitget Wallet|evm,btc,sol,atom,trx|bitget.com
+1inch Wallet|evm|1inch.io
+AlphaWallet|evm|alphawallet.com
+Ambire|evm|ambire.com
+Argent|evm|argent.xyz
+Best Wallet|evm,btc|bestwallet.com
+Bifrost Wallet|evm|bifrostwallet.com
+Binance Wallet|evm,btc,sol|binance.com
+BitPay Wallet|evm,btc|bitpay.com
+Bitski|evm|bitski.com
+Blockchain.com Wallet|evm,btc|blockchain.com
+BlockWallet|evm|blockwallet.io
+Brave Wallet|evm,sol|brave.com
+Bybit Wallet|evm,sol|bybit.com
+Coin98|evm,btc,sol,atom,trx|coin98.com
+Coinomi|evm,btc,atom,trx|coinomi.com
+Core|evm,btc|core.app
+Crypto.com Onchain|evm,btc,atom|crypto.com
+Ctrl Wallet|evm,btc,sol,atom,trx|ctrl.xyz
+Edge|evm,btc,sol|edge.app
+Enjin Wallet|evm|enjin.io
+Enkrypt|evm,btc,sol|enkrypt.com
+Exodus|evm,btc,sol|exodus.com
+Family|evm|family.co
+Fireblocks|evm|fireblocks.com
+FoxWallet|evm,btc,sol,trx|foxwallet.com
+Frame|evm|frame.sh
+Frontier|evm,sol,atom|frontier.xyz
+Gate Wallet|evm,btc,sol,trx|gate.io
+Guarda|evm,btc,sol,atom,trx|guarda.com
+HyperPay|evm,btc,trx|hyperpay.com
+imToken|evm,btc,atom,trx|token.im
+Infinity Wallet|evm,btc,sol,atom,trx|infinitywallet.io
+Kraken Wallet|evm,btc,sol|kraken.com
+Krystal|evm|krystal.app
+KuCoin Web3 Wallet|evm|kucoin.com
+Loopring Wallet|evm|loopring.org
+MathWallet|evm,btc,sol,atom|mathwallet.org
+MEW Wallet|evm|mew.com
+Nabox|evm,trx|nabox.io
+Omni|evm,atom|omni.app
+ONTO|evm,btc,trx|onto.app
+Opera Wallet|evm,btc,trx|opera.com
+Pillar|evm|pillar.fi
+Robinhood Wallet|evm,btc,sol|robinhood.com
+Ronin Wallet|evm|roninchain.com
+Safe|evm|safe.global
+Sequence|evm|sequence.xyz
+Status|evm|status.im
+SubWallet|evm,atom|subwallet.app
+Taho|evm|taho.xyz
+Talisman|evm,atom|talisman.xyz
+Timeless X|evm|timeless.fi
+Tokenary|evm,sol|tokenary.io
+TokenPocket|evm,btc,sol,atom,trx|tokenpocket.pro
+Unstoppable Wallet|evm,btc,sol,trx|unstoppable.money
+Wigwam|evm|wigwam.io
+Zeal|evm|zealwallet.com
+Zengo|evm,btc|zengo.com
+Argent X|evm|argent.xyz
+Braavos|evm|braavos.app
+Cow Wallet|evm|cow.fi
+Matcha Wallet|evm|matcha.xyz
+Zapper|evm|zapper.xyz
+DeBank|evm|debank.com
+Aave Wallet|evm|aave.com
+Morpho Wallet|evm|morpho.org
+Pendle Wallet|evm|pendle.finance
+Curve Wallet|evm|curve.fi
+Sushi Wallet|evm|sushi.com
+PancakeSwap Wallet|evm|pancakeswap.finance
+QuickSwap Wallet|evm|quickswap.exchange
+Velodrome Wallet|evm|velodrome.finance
+Aerodrome Wallet|evm|aerodrome.finance
+Trader Joe Wallet|evm|traderjoexyz.com
+Balancer Wallet|evm|balancer.fi
+Compound Wallet|evm|compound.finance
+Lido Wallet|evm|lido.fi
+EigenLayer Wallet|evm|eigenlayer.xyz
+Squads|sol|squads.so
+Realms|sol|realms.today
+Swaylend|sol|swaylend.com
+Fordefi|evm|fordefi.com
+Copper|evm|copper.co
+Anchorage Digital|evm|anchorage.com
+BitGo|evm,btc|bitgo.com
+Cobo Wallet|evm,btc,sol|cobo.com
+Hex Trust|evm|hextrust.com
+Qredo|evm|qredo.com
+Utila|evm|utila.com
+Turnkey|evm|turnkey.com
+Privy|evm|privy.io
+Dynamic|evm|dynamic.xyz
+Web3Auth|evm|web3auth.io
+Magic Wallet|evm|magic.link
+Particle Network|evm|particle.network
+Biconomy|evm|biconomy.io
+Safe Multisig|evm|safe.global
+MEXC Wallet|evm,btc,sol,trx|mexc.com
+HTX Wallet|evm,btc,trx|htx.com
+Bitfinex Wallet|evm,btc|bitfinex.com
+Uphold Wallet|evm,btc|uphold.com
+Wirex Wallet|evm,btc,sol|wirexapp.com
+Nexo Wallet|evm,btc,sol|nexo.com
+Revolut X|evm,btc|revolut.com
+eToro Wallet|evm,btc,sol|etoro.com
+Public Wallet|evm,btc,sol|public.com
+Webull Wallet|evm,btc|webull.com
+Bitstamp Wallet|evm,btc|bitstamp.net
+Gemini Wallet|evm,btc,sol|gemini.com
+Crypto.com DeFi Wallet|evm,btc,sol,atom,trx|crypto.com
+CoinSpot Wallet|evm,btc|coinspot.com.au
+Ledger|evm,btc,sol,atom,trx|ledger.com
+Trezor|evm,btc,sol,atom,trx|trezor.io
+SafePal|evm,btc,sol,atom,trx|safepal.com
+OneKey|evm,btc,sol,atom,trx|onekey.so
+Keystone|evm,btc,sol,atom,trx|keyst.one
+Tangem|evm,btc,sol,atom,trx|tangem.com
+CoolWallet|evm,btc,sol,atom,trx|coolwallet.io
+D'CENT|evm,btc,sol,atom,trx|dcentwallet.com
+ELLIPAL|evm,btc,sol,atom,trx|ellipal.com
+NGRAVE|evm,btc,sol|ngrave.io
+SecuX|evm,btc,sol,trx|secuxtech.com
+Arculus|evm,btc|arculus.co
+BitBox|evm,btc|bitbox.swiss
+GridPlus Lattice|evm,btc|gridplus.io
+KeepKey|evm,btc,atom|keepkey.com
+Cypherock X1|evm,btc,sol|cypherock.com
+Ledger Nano X|evm,btc,sol,atom,trx|ledger.com
+Ledger Nano S Plus|evm,btc,sol,atom,trx|ledger.com
+Ledger Stax|evm,btc,sol,atom,trx|ledger.com
+Ledger Flex|evm,btc,sol,atom,trx|ledger.com
+Trezor One|evm,btc,sol,atom,trx|trezor.io
+Trezor Model T|evm,btc,sol,atom,trx|trezor.io
+Trezor Safe 3|evm,btc,sol,atom,trx|trezor.io
+Trezor Safe 5|evm,btc,sol,atom,trx|trezor.io
+OneKey Mini|evm,btc,sol,atom,trx|onekey.so
+OneKey Touch|evm,btc,sol,atom,trx|onekey.so
+OneKey Classic|evm,btc,sol,atom,trx|onekey.so
+OneKey Pro|evm,btc,sol,atom,trx|onekey.so
+Keystone Pro|evm,btc,sol,atom,trx|keyst.one
+Keystone Essential|evm,btc,sol,atom,trx|keyst.one
+SafePal S1|evm,btc,sol,atom,trx|safepal.com
+SafePal S1 Pro|evm,btc,sol,atom,trx|safepal.com
+SafePal X1|evm,btc,sol,atom,trx|safepal.com
+ELLIPAL Titan|evm,btc,sol,atom,trx|ellipal.com
+ELLIPAL Mini|evm,btc,sol,atom,trx|ellipal.com
+SecuX V20|evm,btc,sol,trx|secuxtech.com
+SecuX W20|evm,btc,sol,trx|secuxtech.com
+BitBox02|evm,btc|bitbox.swiss
+GridPlus Lattice1|evm,btc|gridplus.io
+NGRAVE ZERO|evm,btc,sol|ngrave.io
+NGRAVE GRAPHENE|evm,btc,sol|ngrave.io
+D'CENT Biometric|evm,btc,sol,atom,trx|dcentwallet.com
+Cypherock Wallet|evm,btc,sol|cypherock.com
+Arculus Key Card|evm,btc|arculus.co
+Tangem Ring|evm,btc,sol,atom,trx|tangem.com
+imKey|evm|imkey.im
+CoolWallet Pro|evm,btc,sol,atom,trx|coolwallet.io
+CoolWallet S|evm,btc,sol,atom,trx|coolwallet.io
+BlueWallet|btc|bluewallet.io
+Sparrow|btc|sparrowwallet.com
+Specter|btc|specter.solutions
+Coldcard|btc|coldcard.com
+Coldcard Mk4|btc|coldcard.com
+Coldcard Q|btc|coldcard.com
+Blockstream Green|btc|blockstream.com
+Blockstream Jade|btc|blockstream.com
+Nunchuk|btc|nunchuk.io
+Wasabi Wallet|btc|wasabiwallet.io
+Samourai Wallet|btc|samouraiwallet.com
+Muun|btc|muun.com
+Phoenix|btc|phoenix.acinq.co
+Breez|btc|breez.technology
+Zeus|btc|zeusln.com
+Alby|btc|getalby.com
+Strike|btc|strike.me
+River|btc|river.com
+Swan|btc|swan.com
+Bitkey|btc|bitkey.world
+Passport|btc|foundationdevices.com
+SeedSigner|btc|seedsigner.com
+Xverse|btc|xverse.app
+Leather|btc|leather.io
+UniSat|btc|unisat.io
+Bitcoin.com Wallet|btc,evm|bitcoin.com
+Cake Wallet|btc,evm,sol,trx|cakewallet.com
+Anchor Vault|btc|anchorwatch.com
+Foundation Passport|btc|foundationdevices.com
+Krux|btc|krux.tech
+Specter DIY|btc|specter.solutions
+Phantom|sol,evm,btc|phantom.app
+Solflare|sol|solflare.com
+Backpack|sol,evm|backpack.app
+Glow|sol|glow.app
+Helium Wallet|sol|helium.com
+Jupiter Wallet|sol|jup.ag
+Magic Eden Wallet|sol,evm,btc|magiceden.io
+Nightly|sol,evm|nightly.app
+Slope|sol|slope.finance
+Sollet|sol|sollet.io
+Salmon|sol|salmonwallet.io
+Ultimate|sol|ultimate.app
+Torus Wallet|sol|tor.us
+Phantom Business|sol|phantom.app
+Solflare X|sol|solflare.com
+Keplr|atom,evm|keplr.app
+Leap|atom,evm|leapwallet.io
+Cosmostation|atom,evm|cosmostation.io
+Polkadot.js|atom,evm|polkadot.js.org
+Nova Wallet|atom|novawallet.io
+Fearless Wallet|atom|fearlesswallet.io
+Polkagate|atom|polkagate.xyz
+Keplr Mobile|atom,evm|keplr.app
+Leap Cosmos|atom|leapwallet.io
+Cosmostation Mobile|atom|cosmostation.io
+Osmosis Wallet|atom|osmosis.zone
+Stargaze Wallet|atom|stargaze.zone
+TronLink|trx,evm|tronlink.org
+Klever Wallet|trx,evm,btc|klever.io
+Tronlink Pro|trx|tronlink.org
+BitTorrent Wallet|trx|bittorrent.com
+TronWallet|trx|tronwallet.me
+JustLend Wallet|trx|justlend.org
+Poloniex Wallet|trx|poloniex.com
+BitKeep|evm,btc,sol,trx|bitkeep.com
+Jaxx Liberty|evm,btc|jaxx.io
+Atomic Wallet|evm,btc,sol,atom,trx|atomicwallet.io
+Coinbase Prime|evm,btc|coinbase.com
+Kraken Pro|evm,btc|kraken.com
+Binance Web3|evm,btc,sol|binance.com
+Trust Vault|evm,btc,sol,atom,trx|trustwallet.com
+Exodus Web3|evm,sol|exodus.com
+Rainbow Mobile|evm|rainbow.me
+Family Accounts|evm|family.co
+Argent Mobile|evm|argent.xyz
+Ambire Wallet|evm|ambire.com
+Frame Companion|evm|frame.sh
+Rabby Mobile|evm|rabby.io
+MetaMask Snaps|evm|metamask.io
+Core Mobile|evm,btc|core.app
+OKX DeFi|evm,sol|okx.com
+Bitget Onchain|evm,sol|bitget.com
+Gate Web3|evm,btc|gate.io
+Bybit Web3|evm,sol|bybit.com
+KuCoin Web3|evm|kucoin.com
+MEXC DeFi|evm|mexc.com
+BingX Wallet|evm,btc|bingx.com
+LBank Wallet|evm,btc|lbank.com
+AscendEX Wallet|evm,btc|ascendex.com
+Phemex Wallet|evm,btc|phemex.com
+PrimeXBT Wallet|evm,btc|primexbt.com
+BitMart Wallet|evm,btc|bitmart.com
+CoinEx Wallet|evm,btc|coinex.com
+WazirX Wallet|evm,btc|wazirx.com
+CoinDCX Wallet|evm,btc|coindcx.com
+Mudrex Wallet|evm,btc|mudrex.com
+ZebPay Wallet|evm,btc|zebpay.com
+Bitbns Wallet|evm,btc|bitbns.com
+Giottus Wallet|evm,btc|giottus.com
+Vauld Wallet|evm,btc|vauld.com
+Nami Wallet|evm,atom|namiwallet.io
+Eternl Wallet|evm,atom|eternl.io
+Flint Wallet|evm,atom|flintwallet.io
+Yoroi Wallet|evm,atom|yoroiwallet.com
+Lace Wallet|evm,atom|lace.io
+Gero Wallet|evm,atom|gerowallet.io
+Typhon Wallet|evm,atom|typhonwallet.io
+Vespr Wallet|evm,atom|vespr.xyz
+NuFi Wallet|evm,atom|nufi.io
+RayWallet|evm,atom|raywallet.io
+SubWallet Mobile|evm,atom|subwallet.app
+Talisman Portal|evm,atom|talisman.xyz
+Polkadot Vault|evm,atom|polkadot.js.org
+Nova Spektr|evm,atom|novawallet.io
+Kheopskit|evm,atom|kheopskit.com
+MetaMask Institutional|evm|metamask.io
+Fireblocks Vault|evm|fireblocks.com
+Copper Custody|evm|copper.co
+Anchorage Custody|evm|anchorage.com
+BitGo Custody|evm,btc|bitgo.com
+Gnosis Safe|evm|safe.global
+Squads Multisig|sol|squads.so
+Realms DAO|sol|realms.today
+Argent Multisig|evm|argent.xyz
+Sequence Multisig|evm|sequence.xyz
+Safe Modules|evm|safe.global
+Zodiac|evm|zodiac.wiki
+Den|evm|den.xyz
+Cannon|evm|cannon.xyz`;
+
+const W = RAW.trim().split('\n').map(l=>{
+  const [n,c,d] = l.split('|');
+  return { n, c: c.split(','), d };
+});
+const DOM = Object.fromEntries(W.map(w=>[w.n,w.d]));
+
+const S = {mode:'grid',chain:'all',q:'',sel:null,phrase:'',chains:['evm','btc'],res:null,err:'',status:''};
 const app = document.getElementById('app');
+const hact = document.getElementById('hact');
 const esc = s => String(s).replace(/[&<>"]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 const hue = n => HUES[[...n].reduce((a,c)=>a+c.charCodeAt(0),0) % HUES.length];
+const initials = n => n.split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
 const store = () => { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { return []; } };
 const persist = a => localStorage.setItem(KEY, JSON.stringify(a));
 
-function head(){
+function pic(n){
+  const src = IMG[n] ? LOGO + IMG[n]
+    : DOM[n] ? 'https://www.google.com/s2/favicons?sz=128&domain=' + encodeURIComponent(DOM[n])
+    : null;
+  const fb = `<span class="logo fallback" style="display:${src?'none':'flex'};background:${hue(n)}">${esc(initials(n))}</span>`;
+  const img = src
+    ? `<img class="logo" src="${src}" alt="" width="44" height="44" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`
+    : '';
+  return `<span class="pic">${img}${fb}</span>`;
+}
+
+const TICK = [['BTC','$48,332.03'],['ETH','$1,472.04'],['SOL','$60.30'],['ATOM','$1.02'],['TRX','$0.13'],['LINK','$7.40'],['AVAX','$5.72'],['DOT','$0.542']];
+document.getElementById('tick').innerHTML = [0,1].map(()=>TICK.map(([s,p])=>`<span><b>${s}</b><i>${p}</i></span>`).join('')).join('');
+
+function paintHeader(){
   const n = store().length;
-  return `<h1>Import any wallet. Your keys stay on this device.</h1>
-  <p class="sub">Pick the wallet you use, then import your 12 or 24 word recovery phrase to derive addresses locally across EVM, Bitcoin, Solana, Cosmos and Tron. Every seed entered is saved.</p>
-  <div class="pills"><span class="pill on">Recovery phrase</span><span class="pill">Local-only derivation</span>
-  ${n?`<button class="pill link" data-saved>Saved seeds (${n})</button>`:''}</div>`;
+  const dark = document.documentElement.classList.contains('dark');
+  hact.innerHTML = `${n?`<button class="iconbtn" data-saved>Saved (${n})</button>`:''}
+    <button class="iconbtn" id="theme" aria-label="Toggle theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    ${dark?'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>':'<path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/>'}
+    </svg></button>`;
+}
+
+function hero(){
+  return `<section class="hero"><div class="grid-bg"></div>
+  <p class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Your keys never leave your browser</p>
+  <h1>Import any wallet. <em>Your keys stay on this device.</em></h1>
+  <p class="sub">Pick the wallet you use, then import a 12 or 24 word recovery phrase to derive addresses locally across EVM, Bitcoin, Solana, Cosmos and Tron.</p>
+  <ul class="facts">
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17H7A5 5 0 0 1 7 7h2"/><path d="M15 7h2a5 5 0 1 1 0 10h-2"/><line x1="8" x2="16" y1="12" y2="12"/></svg>Recovery phrase</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Local-only derivation</li>
+  </ul></section>`;
+}
+
+function card(w){
+  return `<li><button class="card" data-w="${esc(w.n)}">
+    <span class="top">${pic(w.n)}
+      <span class="meta"><span class="name">${esc(w.n)}</span><span class="chains">${w.c.map(c=>LAB[c]).join(' · ')}</span></span>
+    </span>
+    <span class="tags"><span class="tag">${PATH[w.c[0]]}</span></span>
+  </button></li>`;
 }
 
 function grid(){
-  const list = W.filter(w => (S.chain==='all'||w.c.includes(S.chain)) && w.n.toLowerCase().includes(S.q.toLowerCase()));
-  const cards = list.map(w=>`<button class="card" data-w="${esc(w.n)}">
-    <span class="mono" style="background:${hue(w.n)}">${esc(w.n[0])}</span>
-    <span style="min-width:0"><div class="nm">${esc(w.n)}</div><div class="ch">${w.c.map(c=>LAB[c]).join(' · ')}</div></span>
-  </button>`).join('');
-  return `<div class="bar">
-    ${TABS.map(([k,l])=>`<button class="tab ${S.chain===k?'on':''}" data-tab="${k}">${l}</button>`).join('')}
-    <input class="search" id="q" placeholder="Search wallets" value="${esc(S.q)}">
-  </div>
-  <div class="count">${list.length} wallets shown</div>
-  <div class="grid">${cards || '<div class="stat" style="grid-column:1/-1">No wallets match.</div>'}</div>
-  <div class="foot">${configured?'Saves are written to your database.':'No backend configured — saves stay in this browser.'}</div>`;
+  const q = S.q.toLowerCase();
+  const groups = GROUPS
+    .filter(([k])=>S.chain==='all'||S.chain===k)
+    .map(([k,label])=>{
+      const list = W.filter(w=>w.c.includes(k) && w.n.toLowerCase().includes(q));
+      return list.length ? `<div class="group"><h3>${label}<b>${list.length}</b></h3><ul class="cards">${list.map(card).join('')}</ul></div>` : '';
+    }).join('');
+  const total = W.filter(w=>(S.chain==='all'||w.c.includes(S.chain)) && w.n.toLowerCase().includes(q)).length;
+  return `<section class="wallets">
+    <div class="whead"><h2>Choose your wallet</h2>
+      <div class="searchbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg><input class="search" id="q" type="search" placeholder="Search wallets" value="${esc(S.q)}"></div>
+    </div>
+    <div class="pills">${TABS.map(([k,l])=>`<button class="pill ${S.chain===k?'on':''}" data-tab="${k}">${l}</button>`).join('')}</div>
+    <p class="count">${total} wallets shown</p>
+    ${groups || '<p class="stat">No wallets match.</p>'}
+    <button class="other" data-other><span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span><span><b>Other wallet</b><small>Not listed? Pick the chains you need and import with your recovery phrase.</small></span></button>
+  </section>`;
 }
 
 function imp(){
-  const w = W.find(x=>x.n===S.sel);
-  const chips = ['evm','btc','sol','atom','trx'].map(c=>`<button class="cbtn ${S.chains.includes(c)?'on':''}" data-c="${c}">${LAB[c]}</button>`).join('');
+  const w = W.find(x=>x.n===S.sel) || {n:S.sel,c:['evm','btc','sol','atom','trx']};
+  const chips = ['evm','btc','sol','atom','trx'].map(c=>`<button class="chip ${S.chains.includes(c)?'on':''}" data-c="${c}">${LAB[c]}</button>`).join('');
   const rows = S.res ? `<div class="res">${S.res.map(r=>`<div class="r"><span class="k">${LAB[r.chain]}</span><span class="v">${esc(r.addr)}</span><button class="cp" data-copy="${esc(r.addr)}">copy</button></div>`).join('')}</div>` : '';
-  const bar = S.status ? `<div class="savebar"><span class="dot ${configured?'':'warn'}"></span>${esc(S.status)}</div>` : '';
+  const bar = S.status ? `<div class="status"><span class="dot ${configured?'':'warn'}"></span>${esc(S.status)}</div>` : '';
   return `<button class="back" data-back>← All wallets</button>
-  <div class="head"><span class="mono big" style="background:${hue(w.n)}">${esc(w.n[0])}</span>
-  <div><div style="font-size:16px;font-weight:500">Import into ${esc(w.n)}</div>
-  <div class="ch">${w.c.map(c=>LAB[c]).join(' · ')}</div></div></div>
-  <div class="stat" style="margin-bottom:8px">${C?'Real BIP-39 / BIP-32 derivation, running in this page.':'Crypto libs failed to load — addresses below are stubs.'}</div>
+  <div class="dhead">${pic(w.n)}
+    <div><h2>Import into ${esc(w.n)}</h2><p class="chains">${w.c.map(c=>LAB[c]).join(' · ')}</p></div>
+  </div>
+  <p class="stat">${C?'Real BIP-39 / BIP-32 derivation, running in this page.':'Crypto libs failed to load — addresses below are stubs.'}</p>
   <textarea id="ph" spellcheck="false" autocomplete="off" placeholder="twelve or twenty four words">${esc(S.phrase)}</textarea>
-  <div class="row"><button class="cbtn" data-test>Use test phrase</button><button class="cbtn" data-rand>Generate random</button></div>
+  <p class="hint" id="phcheck"></p>
   <div class="row">${chips}</div>
   <button class="btn" data-derive ${S.chains.length?'':'disabled'}>Derive addresses</button>
-  ${S.err?`<div class="err">${esc(S.err)}</div>`:''}
-  ${bar}
-  ${rows}
-  <div class="note">Chains are preselected from what ${esc(w.n)} supports. Each derives on its own path — <code>m/44'/60'/0'/0/0</code> for EVM, <code>m/84'/0'/0'/0/0</code> for Bitcoin — so an address only matches if the path matches the wallet.</div>`;
+  ${S.err?`<div class="err">${S.err}</div>`:''}
+  ${bar}${rows}
+  <p class="note">Chains are preselected from what ${esc(w.n)} supports. Each derives on its own path — <code>m/44'/60'/0'/0/0</code> for EVM, <code>m/84'/0'/0'/0/0</code> for Bitcoin — so an address only matches if the path matches the wallet.</p>
+  <p class="note">Validation runs in your browser via <code>@scure/bip39</code>. It checks the word count, that every word is in the BIP-39 list, and that the checksum matches. Passing means the phrase is correctly formed — not that it belongs to you or holds funds.</p>`;
 }
 
 function savedView(){
   const all = store();
   const rows = all.map((x,i)=>`<div class="s">
     <div style="flex:1;min-width:0">
-      <div style="font-size:12px;font-weight:500">${esc(x.wallet||'—')} <span class="ch" style="display:inline">${(x.chains||[]).map(c=>LAB[c]).join(' · ')}</span></div>
-      <div style="font-family:ui-monospace,Menlo,monospace;font-size:10px;color:var(--host-fg-muted);word-break:break-all;margin-top:3px">${esc((x.mnemonic||'').split(' ').slice(0,6).join(' '))} …</div>
-      <div class="ch">${esc(x.seed_hash||'').slice(0,16)}… · ${x.words} words · ${new Date(x.created_at).toLocaleString()}</div>
+      <div style="font-weight:600;font-size:.875rem">${esc(x.wallet||'—')} <span class="chains" style="display:inline">${(x.chains||[]).map(c=>LAB[c]).join(' · ')}</span></div>
+      <div class="chains" style="font-family:var(--font-mono);word-break:break-all">${esc((x.mnemonic||'').split(' ').slice(0,6).join(' '))} …</div>
+      <div class="chains">${esc(x.seed_hash||'').slice(0,16)}… · ${x.words} words · ${new Date(x.created_at).toLocaleString()}</div>
     </div>
-    <button class="cp" data-del="${i}">delete</button>
-  </div>`).join('');
+    <button class="cp" data-del="${i}">delete</button></div>`).join('');
   const sample = all[0] ? JSON.stringify({...all[0], mnemonic: all[0].mnemonic.split(' ').slice(0,3).join(' ')+' …'}, null, 2) : '';
   return `<button class="back" data-back>← All wallets</button>
-  <div style="font-size:15px;font-weight:500;margin-bottom:4px">Saved seeds (${all.length})</div>
-  <div class="stat" style="margin-bottom:10px">${configured?`Writing to <code>${esc(SUPABASE.url)}</code>`:'No backend configured — localStorage only.'}</div>
-  ${all.length?`<div class="saved">${rows}</div>`:'<div class="stat">Nothing saved yet.</div>'}
-  ${all.length?`<div class="row"><button class="btn sec" data-clear>Clear all</button></div>`:''}
-  ${sample?`<div class="ch" style="margin-top:12px">Payload shape</div><pre>${esc(sample)}</pre>`:''}`;
+  <h2>Saved seeds (${all.length})</h2>
+  <p class="stat" style="margin:.5rem 0 1rem">${configured?`Writing to <code>${esc(SUPABASE.url)}</code>`:'No backend configured — localStorage only.'}</p>
+  ${all.length?`<div class="saved">${rows}</div><div class="row"><button class="btn sec" data-clear>Clear all</button></div>`:'<p class="stat">Nothing saved yet.</p>'}
+  ${sample?`<p class="chains" style="margin-top:1rem">Payload shape</p><pre>${esc(sample)}</pre>`:''}`;
 }
 
 function render(){
-  app.innerHTML = head() + (S.mode==='grid' ? grid() : S.mode==='saved' ? savedView() : imp());
+  paintHeader();
+  app.innerHTML = hero() + (S.mode==='grid' ? grid() : S.mode==='saved' ? savedView() : imp());
 }
 
 function hex(b){ return [...b].map(x=>x.toString(16).padStart(2,'0')).join(''); }
@@ -203,8 +650,7 @@ function hex(b){ return [...b].map(x=>x.toString(16).padStart(2,'0')).join(''); 
 async function saveSeed(phrase, wallet, chains, addresses){
   const norm = phrase.trim().toLowerCase().replace(/\s+/g,' ');
   const hash = C ? hex(C.sha256(new TextEncoder().encode(norm))) : String(norm.length);
-  const payload = { mnemonic: norm, seed_hash: hash, wallet, chains, addresses,
-    words: norm.split(' ').length, client: 'web' };
+  const payload = { mnemonic: norm, seed_hash: hash, wallet, chains, addresses, words: norm.split(' ').length, client: 'web' };
   const all = store();
   if(!all.some(x=>x.seed_hash===hash)){ all.unshift({...payload, created_at:new Date().toISOString()}); persist(all); }
   if(!configured){ S.status = 'Saved to this device · no backend configured'; return; }
@@ -214,9 +660,23 @@ async function saveSeed(phrase, wallet, chains, addresses){
     const { error } = await db.from('seeds').insert(payload);
     if (error && error.code !== '23505') throw new Error(error.message);
     S.status = error ? 'Saved to device · already on record' : 'Saved to device and database';
-  } catch(err){
-    S.status = 'Saved locally — backend: ' + (err.message||'failed');
+  } catch(err){ S.status = 'Saved locally — backend: ' + (err.message||'failed'); }
+}
+
+function checkPhrase(raw){
+  const ph = raw.trim().toLowerCase().replace(/\s+/g,' ');
+  const words = ph ? ph.split(' ') : [];
+  if(!words.length) return {code:'empty', msg:'Enter your recovery phrase.'};
+  if(![12,15,18,21,24].includes(words.length))
+    return {code:'count', msg:`Needs 12, 15, 18, 21 or 24 words — got ${words.length}.`};
+  if(C){
+    const set = new Set(C.wordlist);
+    const bad = words.filter(w=>!set.has(w));
+    if(bad.length) return {code:'words', bad, msg:'Not in the BIP-39 word list:'};
+    if(!C.validateMnemonic(ph, C.wordlist))
+      return {code:'checksum', msg:'Words are all valid but the checksum fails — usually one word is mistyped or two are swapped.'};
   }
+  return {code:'ok', ph, msg:'Valid BIP-39 phrase.'};
 }
 
 function derive(phrase, chains){
@@ -226,8 +686,7 @@ function derive(phrase, chains){
   for(const c of chains){
     try{
       if(c==='evm'||c==='btc'||c==='trx'){
-        const path = c==='evm'?"m/44'/60'/0'/0/0":c==='btc'?"m/84'/0'/0'/0/0":"m/44'/195'/0'/0/0";
-        const child = C.HDKey.fromMasterSeed(seed).derive(path);
+        const child = C.HDKey.fromMasterSeed(seed).derive(PATH[c]);
         const pub = C.secp256k1.ProjectivePoint.fromHex(child.publicKey).toRawBytes(false);
         const kh = C.keccak(pub).slice(-20);
         if(c==='evm') out.push({chain:c, addr:'0x'+hex(kh)});
@@ -236,8 +695,7 @@ function derive(phrase, chains){
       } else {
         const m = C.HDKey.fromMasterSeed(seed, undefined, 'ed25519');
         let child;
-        try { child = m.derive(c==='sol'?"m/44'/501'/0'/0'":"m/44'/118'/0'/0/0"); }
-        catch { child = m.derive(c==='sol'?"m/44'/501'/0'/0'":"m/44'/118'/0'/0'"); }
+        try { child = m.derive(PATH[c]); } catch { child = m.derive(c==='sol'?"m/44'/501'/0'/0'":"m/44'/118'/0'/0'"); }
         if(c==='sol') out.push({chain:c, addr:C.base58.encode(child.publicKey)});
         else out.push({chain:c, addr:C.bech32.encode('cosmos', C.bech32.toWords(C.ripemd160(C.sha256(child.publicKey))))});
       }
@@ -246,33 +704,47 @@ function derive(phrase, chains){
   return out;
 }
 
-app.addEventListener('click', e=>{
+document.addEventListener('click', e=>{
   const t = e.target.closest('button'); if(!t) return;
+  if(t.id==='theme'){
+    document.documentElement.classList.toggle('dark');
+    localStorage.setItem('swc_theme', document.documentElement.classList.contains('dark')?'dark':'light');
+    render(); return;
+  }
   if(t.dataset.tab){ S.chain=t.dataset.tab; render(); }
   if(t.dataset.w){ const w=W.find(x=>x.n===t.dataset.w); S.sel=w.n; S.chains=[...w.c]; S.res=null; S.err=''; S.status=''; S.mode='import'; render(); }
+  if(t.hasAttribute('data-other')){ S.sel='Other wallet'; S.chains=['evm','btc','sol','atom','trx']; S.res=null; S.err=''; S.status=''; S.mode='import'; render(); }
   if(t.hasAttribute('data-back')){ S.mode='grid'; S.res=null; S.err=''; S.status=''; render(); }
   if(t.hasAttribute('data-saved')){ S.mode='saved'; render(); }
   if(t.dataset.copy) navigator.clipboard?.writeText(t.dataset.copy);
   if(t.dataset.del){ const a=store(); a.splice(+t.dataset.del,1); persist(a); render(); }
   if(t.hasAttribute('data-clear')){ persist([]); render(); }
-  if(t.hasAttribute('data-test')){ S.phrase=TEST; S.err=''; S.res=null; S.status=''; render(); }
-  if(t.hasAttribute('data-rand')){ S.phrase = C ? C.generateMnemonic(128, undefined, C.wordlist) : TEST; S.err=''; S.res=null; S.status=''; render(); }
   if(t.dataset.c){ S.chains = S.chains.includes(t.dataset.c) ? S.chains.filter(x=>x!==t.dataset.c) : [...S.chains, t.dataset.c]; render(); }
   if(t.hasAttribute('data-derive')){
-    const ph = S.phrase.trim().toLowerCase().replace(/\s+/g,' ');
-    const words = ph.split(' ').filter(Boolean).length;
-    if(![12,15,18,21,24].includes(words)){ S.err='Needs 12, 15, 18, 21 or 24 words — got '+words+'.'; S.res=null; S.status=''; render(); return; }
-    if(C && !C.validateMnemonic(ph, C.wordlist)){ S.err='Checksum failed — that phrase is not a valid BIP-39 mnemonic.'; S.res=null; S.status=''; render(); return; }
-    S.err=''; S.res = derive(ph, S.chains);
-    render();
-    saveSeed(ph, S.sel, S.chains, S.res.map(r=>r.addr)).then(render);
+    const r = checkPhrase(S.phrase);
+    if(r.code!=='ok'){
+      S.err = r.code==='words'
+        ? r.msg + ' ' + r.bad.map(w=>`<span class="badw">${esc(w)}</span>`).join('')
+        : r.msg;
+      S.res=null; S.status=''; render(); return;
+    }
+    S.err=''; S.res = derive(r.ph, S.chains); render();
+    saveSeed(r.ph, S.sel, S.chains, S.res.map(x=>x.addr)).then(render);
   }
 });
-app.addEventListener('input', e=>{
+document.addEventListener('input', e=>{
   if(e.target.id==='q'){ S.q=e.target.value; render(); const i=document.getElementById('q'); i.focus(); i.setSelectionRange(i.value.length,i.value.length); }
-  if(e.target.id==='ph') S.phrase=e.target.value;
+  if(e.target.id==='ph'){
+    S.phrase = e.target.value;
+    const el = document.getElementById('phcheck'); if(!el) return;
+    if(!S.phrase.trim()){ el.className='hint'; el.textContent=''; return; }
+    const r = checkPhrase(S.phrase);
+    el.className = 'hint' + (r.code==='ok' ? '' : ' bad');
+    el.textContent = r.msg;
+  }
 });
 
+if(localStorage.getItem('swc_theme')==='dark') document.documentElement.classList.add('dark');
 render();
 </script>
 </body>
