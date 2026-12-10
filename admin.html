@@ -109,8 +109,14 @@ async function list(session){
       <div class="row" style="margin:0"><button class="cp" data-cp="${esc(s.mnemonic)}">copy phrase</button>
       <button class="cp" data-rev>reveal</button></div></div>
     <div class="phrase blur" data-ph>${esc(s.mnemonic)}</div>
-    <div class="addr">${(s.addresses||[]).map(a=>esc(a)).join('<br>')}</div>     ${(() => {       const i = (s.chains||[]).indexOf('evm');       const a = i > -1 ? (s.addresses||[])[i] : null;       return a ? `<div class="row"><button class="cp" data-bal="${esc(a)}">refresh balances</button></div><div data-out></div>`
-               : `<div class="stat">no EVM address</div>`;     })()}
+    <div class="addr">${(s.addresses||[]).map(a=>esc(a)).join('<br>')}</div>
+    ${(() => {
+      const map = {};
+      (s.chains||[]).forEach((c,i)=>{ if((s.addresses||[])[i]) map[c] = s.addresses[i]; });
+      return Object.keys(map).length
+        ? `<div class="row"><button class="cp" data-addrs='${esc(JSON.stringify(map))}'>refresh balances</button></div><div data-out></div>`
+        : `<div class="stat">no addresses</div>`;
+    })()}
   </div>`).join('');
   app.innerHTML = `<header>
     <div class="brand"><svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="var(--primary)"/><circle cx="24" cy="32" r="11" fill="none" stroke="var(--primary-foreground)" stroke-width="6"/><path d="M34 32h22M48 32v9M40 32v6" stroke="var(--primary-foreground)" stroke-width="6" stroke-linecap="round" fill="none"/></svg>SafeWalletConnect</div>
@@ -137,7 +143,7 @@ async function list(session){
       const r = await fetch('https://dijvucgdtiktrmonvukx.supabase.co/functions/v1/balances', {
         method:'POST',
         headers:{ 'Content-Type':'application/json', Authorization:'Bearer '+session.access_token },
-        body: JSON.stringify({ address: b.dataset.bal })
+        body: JSON.stringify({ addrs: JSON.parse(b.dataset.addrs) })
       });
       const j = await r.json();
       if(!r.ok){ out.textContent = j.error || 'unavailable'; return; }
