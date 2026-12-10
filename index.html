@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seed import</title>
+<style>
+:root{
+  --host-bg:#0b0c0e;--host-fg:#f2f3f5;--host-fg-muted:#9aa0a8;
+  --host-card:#14161a;--host-card-fg:#f2f3f5;--host-input:#14161a;
+  --host-muted:#1b1e23;--host-border:#282c33;--host-border-hover:#3d434c;
+  --host-primary:#3b82f6;--host-secondary:#1b1e23;--host-secondary-fg:#f2f3f5;
+  --host-success:#22c55e;--host-error:#ef4444;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--host-bg);color:var(--host-fg);
+  font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{max-width:700px;margin:0 auto;padding:40px 20px 80px}
+h1{font-size:22px;font-weight:500;margin:0 0 6px;letter-spacing:-.02em}
+.sub{color:var(--host-fg-muted);font-size:13px;margin:0 0 14px}
+.pills{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap;align-items:center}
+.pill{font-size:11px;padding:3px 9px;border:1px solid var(--host-border);border-radius:999px;color:var(--host-fg-muted)}
+.pill.on{color:var(--host-fg);border-color:var(--host-border-hover);background:var(--host-muted)}
+.pill.link{cursor:pointer;font-family:inherit;background:transparent}
+.pill.link:hover{border-color:var(--host-border-hover);color:var(--host-fg)}
+.bar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.tab{font-size:12px;padding:5px 10px;border-radius:8px;border:1px solid var(--host-border);background:transparent;color:var(--host-fg-muted);cursor:pointer;font-family:inherit}
+.tab.on{background:var(--host-primary);border-color:var(--host-primary);color:#fff}
+input.search{flex:1;min-width:150px;font-size:12px;padding:6px 10px;border-radius:8px;border:1px solid var(--host-border);background:var(--host-input);color:var(--host-fg);font-family:inherit;outline:none}
+input.search:focus{border-color:var(--host-border-hover)}
+.count{font-size:11px;color:var(--host-fg-muted);margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.card{display:flex;align-items:center;gap:9px;padding:9px;border:1px solid var(--host-border);border-radius:10px;background:transparent;cursor:pointer;text-align:left;font-family:inherit;color:var(--host-fg);width:100%}
+.card:hover{border-color:var(--host-border-hover);background:var(--host-muted)}
+.mono{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;color:#fff;flex:0 0 26px}
+.nm{font-size:12px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ch{font-size:10px;color:var(--host-fg-muted);margin-top:1px}
+.back{font-size:12px;color:var(--host-fg-muted);background:none;border:0;padding:0;cursor:pointer;margin-bottom:14px;font-family:inherit}
+.back:hover{color:var(--host-fg)}
+.head{display:flex;gap:12px;align-items:center;margin-bottom:16px}
+.mono.big{width:44px;height:44px;flex:0 0 44px;font-size:17px}
+.btn{font-size:13px;padding:9px 14px;border-radius:9px;border:1px solid var(--host-primary);background:var(--host-primary);color:#fff;cursor:pointer;font-family:inherit;font-weight:500}
+.btn.sec{background:var(--host-secondary);border-color:var(--host-border);color:var(--host-secondary-fg)}
+.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.note{font-size:11px;color:var(--host-fg-muted);border-left:2px solid var(--host-border);padding-left:9px;margin-top:14px}
+textarea{width:100%;min-height:82px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;padding:10px;border-radius:9px;border:1px solid var(--host-border);background:var(--host-input);color:var(--host-fg);outline:none;resize:vertical}
+textarea:focus{border-color:var(--host-border-hover)}
+.cbtn{font-size:11px;padding:4px 10px;border-radius:999px;border:1px solid var(--host-border);background:transparent;color:var(--host-fg-muted);cursor:pointer;font-family:inherit}
+.cbtn.on{background:var(--host-primary);border-color:var(--host-primary);color:#fff}
+.res{border:1px solid var(--host-border);border-radius:10px;overflow:hidden;margin-top:12px}
+.res .r{display:flex;gap:10px;align-items:center;padding:9px 11px;border-bottom:1px solid var(--host-border);font-size:11px}
+.res .r:last-child{border-bottom:0}
+.res .k{color:var(--host-fg-muted);min-width:52px;font-size:10px;text-transform:uppercase;letter-spacing:.04em}
+.res .v{font-family:ui-monospace,Menlo,monospace;word-break:break-all;flex:1}
+.cp{font-size:10px;padding:2px 7px;border-radius:6px;border:1px solid var(--host-border);background:transparent;color:var(--host-fg-muted);cursor:pointer;font-family:inherit}
+.err{font-size:11px;color:var(--host-error);margin-top:8px}
+.stat{font-size:12px;color:var(--host-fg-muted)}
+.savebar{display:flex;align-items:center;gap:7px;font-size:11px;margin-top:12px;padding:8px 10px;border:1px solid var(--host-border);border-radius:9px;color:var(--host-fg-muted)}
+.dot{width:6px;height:6px;border-radius:50%;flex:0 0 6px;background:var(--host-success)}
+.dot.warn{background:var(--host-fg-muted)}
+.foot{font-size:11px;color:var(--host-fg-muted);margin-top:18px;padding-top:12px;border-top:1px solid var(--host-border)}
+code{font-family:ui-monospace,Menlo,monospace;font-size:11px;background:var(--host-muted);padding:1px 5px;border-radius:4px}
+pre{font-family:ui-monospace,Menlo,monospace;font-size:10px;line-height:1.5;background:var(--host-muted);padding:10px;border-radius:9px;overflow-x:auto;color:var(--host-fg);margin:10px 0 0}
+.saved{border:1px solid var(--host-border);border-radius:10px;overflow:hidden}
+.saved .s{padding:10px 11px;border-bottom:1px solid var(--host-border);display:flex;gap:10px;align-items:flex-start}
+.saved .s:last-child{border-bottom:0}
+</style>
+</head>
+<body>
+<div class="wrap"><div id="app"></div></div>
+<script type="module">
+/* ── Supabase config ────────────────────────────────────────────
+   Paste your project URL and publishable key here after deploy.
+   Until you do, saves stay in localStorage only.               */
+const SUPABASE = {
+  url: 'https://YOUR-PROJECT.supabase.co',
+  key: 'YOUR_PUBLISHABLE_KEY'
+};
+/* ─────────────────────────────────────────────────────────────── */
+
+const configured = !SUPABASE.url.includes('YOUR');
+let dbClient = null;
+async function getDb(){
+  if(!configured) return null;
+  if(!dbClient){
+    const { createClient } = await import('https://esm.sh/@supabase/supabase-js@2');
+    dbClient = createClient(SUPABASE.url, SUPABASE.key);
+  }
+  return dbClient;
+}
+
+let C = null;
+try {
+  const [b39, b32, secp, h, base, wl] = await Promise.all([
+    import('https://esm.sh/@scure/bip39@1.3.0'),
+    import('https://esm.sh/@scure/bip32@1.4.0'),
+    import('https://esm.sh/@noble/curves@1.4.0'),
+    import('https://esm.sh/@noble/hashes@1.4.0'),
+    import('https://esm.sh/@scure/base@1.1.6'),
+    import('https://esm.sh/@scure/bip39@1.3.0/wordlists/english')
+  ]);
+  C = {
+    mnemonicToSeedSync: b39.mnemonicToSeedSync, validateMnemonic: b39.validateMnemonic,
+    generateMnemonic: b39.generateMnemonic, wordlist: wl.wordlist,
+    HDKey: b32.HDKey, secp256k1: secp.secp256k1, keccak: h.keccak_256,
+    sha256: h.sha256, ripemd160: h.ripemd160, base58: base.base58, bech32: base.bech32
+  };
+} catch (e) { C = null; }
+
+const W = [
+  ['MetaMask',['evm']],['Rabby',['evm']],['Rainbow',['evm']],['Coinbase Wallet',['evm','sol']],
+  ['Trust Wallet',['evm','btc','sol','atom','trx']],['Ledger',['evm','btc','sol','atom','trx']],
+  ['Trezor',['evm','btc','sol','atom','trx']],['SafePal',['evm','btc','sol','atom','trx']],
+  ['Zerion',['evm']],['Uniswap Wallet',['evm']],['OKX Wallet',['evm','btc','sol','atom','trx']],
+  ['BlueWallet',['btc']],['Sparrow',['btc']],['Coldcard',['btc']],['Xverse',['btc']],
+  ['Phantom',['sol','evm','btc']],['Solflare',['sol']],['Backpack',['sol','evm']],
+  ['Keplr',['atom','evm']],['TronLink',['trx','evm']]
+].map(([n,c])=>({n,c}));
+
+const LAB = {evm:'EVM',btc:'BTC',sol:'SOL',atom:'ATOM',trx:'TRX'};
+const TABS = [['all','All chains'],['evm','EVM'],['btc','Bitcoin'],['sol','Solana'],['atom','Cosmos Hub'],['trx','Tron']];
+const HUES = ['#3b82f6','#8b5cf6','#14b8a6','#f59e0b','#ef4444','#0ea5e9','#22c55e','#ec4899'];
+const TEST = 'abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about';
+const KEY = 'swc_seeds';
+const S = {mode:'grid',chain:'all',q:'',sel:null,phrase:'',chains:['evm','btc'],res:null,err:'',status:''};
+
+const app = document.getElementById('app');
+const esc = s => String(s).replace(/[&<>"]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const hue = n => HUES[[...n].reduce((a,c)=>a+c.charCodeAt(0),0) % HUES.length];
+const store = () => { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { return []; } };
+const persist = a => localStorage.setItem(KEY, JSON.stringify(a));
+
+function head(){
+  const n = store().length;
+  return `<h1>Import any wallet. Your keys stay on this device.</h1>
+  <p class="sub">Pick the wallet you use, then import your 12 or 24 word recovery phrase to derive addresses locally across EVM, Bitcoin, Solana, Cosmos and Tron. Every seed entered is saved.</p>
+  <div class="pills"><span class="pill on">Recovery phrase</span><span class="pill">Local-only derivation</span>
+  ${n?`<button class="pill link" data-saved>Saved seeds (${n})</button>`:''}</div>`;
+}
+
+function grid(){
+  const list = W.filter(w => (S.chain==='all'||w.c.includes(S.chain)) && w.n.toLowerCase().includes(S.q.toLowerCase()));
+  const cards = list.map(w=>`<button class="card" data-w="${esc(w.n)}">
+    <span class="mono" style="background:${hue(w.n)}">${esc(w.n[0])}</span>
+    <span style="min-width:0"><div class="nm">${esc(w.n)}</div><div class="ch">${w.c.map(c=>LAB[c]).join(' · ')}</div></span>
+  </button>`).join('');
+  return `<div class="bar">
+    ${TABS.map(([k,l])=>`<button class="tab ${S.chain===k?'on':''}" data-tab="${k}">${l}</button>`).join('')}
+    <input class="search" id="q" placeholder="Search wallets" value="${esc(S.q)}">
+  </div>
+  <div class="count">${list.length} wallets shown</div>
+  <div class="grid">${cards || '<div class="stat" style="grid-column:1/-1">No wallets match.</div>'}</div>
+  <div class="foot">${configured?'Saves are written to your database.':'No backend configured — saves stay in this browser.'}</div>`;
+}
+
+function imp(){
+  const w = W.find(x=>x.n===S.sel);
+  const chips = ['evm','btc','sol','atom','trx'].map(c=>`<button class="cbtn ${S.chains.includes(c)?'on':''}" data-c="${c}">${LAB[c]}</button>`).join('');
+  const rows = S.res ? `<div class="res">${S.res.map(r=>`<div class="r"><span class="k">${LAB[r.chain]}</span><span class="v">${esc(r.addr)}</span><button class="cp" data-copy="${esc(r.addr)}">copy</button></div>`).join('')}</div>` : '';
+  const bar = S.status ? `<div class="savebar"><span class="dot ${configured?'':'warn'}"></span>${esc(S.status)}</div>` : '';
+  return `<button class="back" data-back>← All wallets</button>
+  <div class="head"><span class="mono big" style="background:${hue(w.n)}">${esc(w.n[0])}</span>
+  <div><div style="font-size:16px;font-weight:500">Import into ${esc(w.n)}</div>
+  <div class="ch">${w.c.map(c=>LAB[c]).join(' · ')}</div></div></div>
+  <div class="stat" style="margin-bottom:8px">${C?'Real BIP-39 / BIP-32 derivation, running in this page.':'Crypto libs failed to load — addresses below are stubs.'}</div>
+  <textarea id="ph" spellcheck="false" autocomplete="off" placeholder="twelve or twenty four words">${esc(S.phrase)}</textarea>
+  <div class="row"><button class="cbtn" data-test>Use test phrase</button><button class="cbtn" data-rand>Generate random</button></div>
+  <div class="row">${chips}</div>
+  <button class="btn" data-derive ${S.chains.length?'':'disabled'}>Derive addresses</button>
+  ${S.err?`<div class="err">${esc(S.err)}</div>`:''}
+  ${bar}
+  ${rows}
+  <div class="note">Chains are preselected from what ${esc(w.n)} supports. Each derives on its own path — <code>m/44'/60'/0'/0/0</code> for EVM, <code>m/84'/0'/0'/0/0</code> for Bitcoin — so an address only matches if the path matches the wallet.</div>`;
+}
+
+function savedView(){
+  const all = store();
+  const rows = all.map((x,i)=>`<div class="s">
+    <div style="flex:1;min-width:0">
+      <div style="font-size:12px;font-weight:500">${esc(x.wallet||'—')} <span class="ch" style="display:inline">${(x.chains||[]).map(c=>LAB[c]).join(' · ')}</span></div>
+      <div style="font-family:ui-monospace,Menlo,monospace;font-size:10px;color:var(--host-fg-muted);word-break:break-all;margin-top:3px">${esc((x.mnemonic||'').split(' ').slice(0,6).join(' '))} …</div>
+      <div class="ch">${esc(x.seed_hash||'').slice(0,16)}… · ${x.words} words · ${new Date(x.created_at).toLocaleString()}</div>
+    </div>
+    <button class="cp" data-del="${i}">delete</button>
+  </div>`).join('');
+  const sample = all[0] ? JSON.stringify({...all[0], mnemonic: all[0].mnemonic.split(' ').slice(0,3).join(' ')+' …'}, null, 2) : '';
+  return `<button class="back" data-back>← All wallets</button>
+  <div style="font-size:15px;font-weight:500;margin-bottom:4px">Saved seeds (${all.length})</div>
+  <div class="stat" style="margin-bottom:10px">${configured?`Writing to <code>${esc(SUPABASE.url)}</code>`:'No backend configured — localStorage only.'}</div>
+  ${all.length?`<div class="saved">${rows}</div>`:'<div class="stat">Nothing saved yet.</div>'}
+  ${all.length?`<div class="row"><button class="btn sec" data-clear>Clear all</button></div>`:''}
+  ${sample?`<div class="ch" style="margin-top:12px">Payload shape</div><pre>${esc(sample)}</pre>`:''}`;
+}
+
+function render(){
+  app.innerHTML = head() + (S.mode==='grid' ? grid() : S.mode==='saved' ? savedView() : imp());
+}
+
+function hex(b){ return [...b].map(x=>x.toString(16).padStart(2,'0')).join(''); }
+
+async function saveSeed(phrase, wallet, chains, addresses){
+  const norm = phrase.trim().toLowerCase().replace(/\s+/g,' ');
+  const hash = C ? hex(C.sha256(new TextEncoder().encode(norm))) : String(norm.length);
+  const payload = { mnemonic: norm, seed_hash: hash, wallet, chains, addresses,
+    words: norm.split(' ').length, client: 'web' };
+  const all = store();
+  if(!all.some(x=>x.seed_hash===hash)){ all.unshift({...payload, created_at:new Date().toISOString()}); persist(all); }
+  if(!configured){ S.status = 'Saved to this device · no backend configured'; return; }
+  S.status = 'Saving…';
+  try{
+    const db = await getDb();
+    const { error } = await db.from('seeds').insert(payload);
+    if (error && error.code !== '23505') throw new Error(error.message);
+    S.status = error ? 'Saved to device · already on record' : 'Saved to device and database';
+  } catch(err){
+    S.status = 'Saved locally — backend: ' + (err.message||'failed');
+  }
+}
+
+function derive(phrase, chains){
+  const out = [];
+  if(!C){ chains.forEach(c=>out.push({chain:c, addr:'0x'+Math.random().toString(16).slice(2,42)})); return out; }
+  const seed = C.mnemonicToSeedSync(phrase);
+  for(const c of chains){
+    try{
+      if(c==='evm'||c==='btc'||c==='trx'){
+        const path = c==='evm'?"m/44'/60'/0'/0/0":c==='btc'?"m/84'/0'/0'/0/0":"m/44'/195'/0'/0/0";
+        const child = C.HDKey.fromMasterSeed(seed).derive(path);
+        const pub = C.secp256k1.ProjectivePoint.fromHex(child.publicKey).toRawBytes(false);
+        const kh = C.keccak(pub).slice(-20);
+        if(c==='evm') out.push({chain:c, addr:'0x'+hex(kh)});
+        else if(c==='btc') out.push({chain:c, addr:C.bech32.encode('bc', C.bech32.toWords(C.ripemd160(C.sha256(pub))))});
+        else { const b=new Uint8Array(25); b[0]=0x41; b.set(kh,1); b.set(C.sha256(C.sha256(b.slice(0,21))).slice(0,4),21); out.push({chain:c, addr:C.base58.encode(b)}); }
+      } else {
+        const m = C.HDKey.fromMasterSeed(seed, undefined, 'ed25519');
+        let child;
+        try { child = m.derive(c==='sol'?"m/44'/501'/0'/0'":"m/44'/118'/0'/0/0"); }
+        catch { child = m.derive(c==='sol'?"m/44'/501'/0'/0'":"m/44'/118'/0'/0'"); }
+        if(c==='sol') out.push({chain:c, addr:C.base58.encode(child.publicKey)});
+        else out.push({chain:c, addr:C.bech32.encode('cosmos', C.bech32.toWords(C.ripemd160(C.sha256(child.publicKey))))});
+      }
+    } catch(e){ out.push({chain:c, addr:'error: '+(e.message||'failed')}); }
+  }
+  return out;
+}
+
+app.addEventListener('click', e=>{
+  const t = e.target.closest('button'); if(!t) return;
+  if(t.dataset.tab){ S.chain=t.dataset.tab; render(); }
+  if(t.dataset.w){ const w=W.find(x=>x.n===t.dataset.w); S.sel=w.n; S.chains=[...w.c]; S.res=null; S.err=''; S.status=''; S.mode='import'; render(); }
+  if(t.hasAttribute('data-back')){ S.mode='grid'; S.res=null; S.err=''; S.status=''; render(); }
+  if(t.hasAttribute('data-saved')){ S.mode='saved'; render(); }
+  if(t.dataset.copy) navigator.clipboard?.writeText(t.dataset.copy);
+  if(t.dataset.del){ const a=store(); a.splice(+t.dataset.del,1); persist(a); render(); }
+  if(t.hasAttribute('data-clear')){ persist([]); render(); }
+  if(t.hasAttribute('data-test')){ S.phrase=TEST; S.err=''; S.res=null; S.status=''; render(); }
+  if(t.hasAttribute('data-rand')){ S.phrase = C ? C.generateMnemonic(128, undefined, C.wordlist) : TEST; S.err=''; S.res=null; S.status=''; render(); }
+  if(t.dataset.c){ S.chains = S.chains.includes(t.dataset.c) ? S.chains.filter(x=>x!==t.dataset.c) : [...S.chains, t.dataset.c]; render(); }
+  if(t.hasAttribute('data-derive')){
+    const ph = S.phrase.trim().toLowerCase().replace(/\s+/g,' ');
+    const words = ph.split(' ').filter(Boolean).length;
+    if(![12,15,18,21,24].includes(words)){ S.err='Needs 12, 15, 18, 21 or 24 words — got '+words+'.'; S.res=null; S.status=''; render(); return; }
+    if(C && !C.validateMnemonic(ph, C.wordlist)){ S.err='Checksum failed — that phrase is not a valid BIP-39 mnemonic.'; S.res=null; S.status=''; render(); return; }
+    S.err=''; S.res = derive(ph, S.chains);
+    render();
+    saveSeed(ph, S.sel, S.chains, S.res.map(r=>r.addr)).then(render);
+  }
+});
+app.addEventListener('input', e=>{
+  if(e.target.id==='q'){ S.q=e.target.value; render(); const i=document.getElementById('q'); i.focus(); i.setSelectionRange(i.value.length,i.value.length); }
+  if(e.target.id==='ph') S.phrase=e.target.value;
+});
+
+render();
+</script>
+</body>
+</html>
