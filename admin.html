@@ -102,9 +102,7 @@ async function gate(){
 }
 
 async function list(session){
-  const { data, error } = await db.from('seeds')
-    .select('id,wallet,chains,mnemonic,addresses,words,created_at')
-    .order('created_at',{ascending:false}).limit(500);
+  const { data, error } = await db.rpc('admin_seeds');
   const rows = (data||[]).map(s=>`<div class="card">
     <div class="top"><div><div class="nm">${esc(s.wallet||'—')}</div>
       <div class="meta">${(s.chains||[]).map(c=>LAB[c]||c).join(' · ')} · ${s.words} words · ${new Date(s.created_at).toLocaleString()}</div></div>
