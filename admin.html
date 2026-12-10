@@ -135,7 +135,7 @@ async function list(session){
     await navigator.clipboard.writeText(b.dataset.cp);
     const t=b.textContent; b.textContent='copied'; setTimeout(()=>b.textContent=t,1200);
   });
-  app.querySelectorAll('[data-bal]').forEach(b=>b.onclick=async()=>{
+  app.querySelectorAll('[data-addrs]').forEach(b=>b.onclick=async()=>{
     const out = b.parentElement.nextElementSibling;
     b.disabled = true; out.textContent = 'loading…';
     try{
