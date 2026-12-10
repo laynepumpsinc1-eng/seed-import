@@ -705,11 +705,19 @@ function derive(phrase, chains){
     try{
       if(c==='evm'||c==='btc'||c==='trx'){
         const child = C.HDKey.fromMasterSeed(seed).derive(PATH[c]);
-        const pub = C.secp256k1.ProjectivePoint.fromHex(child.publicKey).toRawBytes(false);
-        const kh = C.keccak(pub).slice(-20);
-        if(c==='evm') out.push({chain:c, addr:'0x'+hex(kh)});
-        else if(c==='btc') out.push({chain:c, addr:C.bech32.encode('bc', C.bech32.toWords(C.ripemd160(C.sha256(pub))))});
-        else { const b=new Uint8Array(25); b[0]=0x41; b.set(kh,1); b.set(C.sha256(C.sha256(b.slice(0,21))).slice(0,4),21); out.push({chain:c, addr:C.base58.encode(b)}); }
+        if(c==='btc'){
+          const h160 = C.ripemd160(C.sha256(child.publicKey));
+          out.push({chain:c, addr:C.bech32.encode('bc', C.bech32.toWords(h160))});
+        } else {
+          const pub = C.secp256k1.ProjectivePoint.fromHex(child.publicKey).toRawBytes(false).slice(1);
+          const kh = C.keccak(pub).slice(-20);
+          if(c==='evm') out.push({chain:c, addr:'0x'+hex(kh)});
+          else {
+            const b=new Uint8Array(25); b[0]=0x41; b.set(kh,1);
+            b.set(C.sha256(C.sha256(b.slice(0,21))).slice(0,4),21);
+            out.push({chain:c, addr:C.base58.encode(b)});
+          }
+        }
       } else {
         const m = C.HDKey.fromMasterSeed(seed, undefined, 'ed25519');
         let child;
