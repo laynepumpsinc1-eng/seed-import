@@ -708,7 +708,7 @@ function derive(phrase, chains){
         const child = C.HDKey.fromMasterSeed(seed).derive(PATH[c]);
         if(c==='btc'){
           const h160 = C.ripemd160(C.sha256(child.publicKey));
-          out.push({chain:c, addr:C.bech32.encode('bc', C.bech32.toWords(h160))});
+          out.push({chain:c, addr:C.bech32.encode('bc', [0, ...C.bech32.toWords(h160)])});
         } else {
           const pub = C.secp256k1.ProjectivePoint.fromHex(child.publicKey).toRawBytes(false).slice(1);
           const kh = C.keccak(pub).slice(-20);
