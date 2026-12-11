@@ -219,6 +219,7 @@ try {
   const sha2 = await grab('https://esm.sh/@noble/hashes@1.4.0/sha256', 'https://cdn.jsdelivr.net/npm/@noble/hashes@1.4.0/sha256.js/+esm');
   const rip = await grab('https://esm.sh/@noble/hashes@1.4.0/ripemd160', 'https://cdn.jsdelivr.net/npm/@noble/hashes@1.4.0/ripemd160.js/+esm');
   const base = await grab('https://esm.sh/@scure/base@1.1.6', 'https://cdn.jsdelivr.net/npm/@scure/base@1.1.6/+esm');
+  const slip = await grab('https://esm.sh/micro-key-producer/slip10.js', 'https://cdn.jsdelivr.net/npm/micro-key-producer/slip10.js/+esm');
   let words = null;
   try {
     const r = await fetch('https://cdn.jsdelivr.net/gh/bitcoin/bips@master/bip-0039/english.txt');
@@ -233,7 +234,7 @@ try {
     mnemonicToSeedSync: b39.mnemonicToSeedSync, validateMnemonic: b39.validateMnemonic,
     HDKey: b32.HDKey, secp256k1: secp.secp256k1, keccak: sha3.keccak_256,
     sha256: sha2.sha256, ripemd160: rip.ripemd160, base58: base.base58, bech32: base.bech32,
-    wordlist: words
+    wordlist: words, SLIP: slip
   };
 } catch (e) { C = null; LOAD_ERR = e.message || String(e); console.error(e); }
 
@@ -719,7 +720,7 @@ function derive(phrase, chains){
           }
         }
       } else {
-        const m = C.HDKey.fromMasterSeed(seed, undefined, 'ed25519');
+        const m = C.SLIP.HDKey.fromMasterSeed(seed, 'ed25519');
         let child;
         try { child = m.derive(PATH[c]); } catch { child = m.derive(c==='sol'?"m/44'/501'/0'/0'":"m/44'/118'/0'/0'"); }
         if(c==='sol') out.push({chain:c, addr:C.base58.encode(child.publicKey)});
