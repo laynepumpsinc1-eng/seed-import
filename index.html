@@ -85,7 +85,7 @@ input.search:focus{border-color:var(--blue);background:var(--bg)}
 .fb{font-weight:700;font-size:14px;color:#fff}
 .nm{font-size:10px;text-align:center;line-height:1.3;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .cell:hover .nm{color:var(--fg)}
-.other{border:1px dashed var(--line);border-radius:12px;padding:12px;display:flex;align-items:center;gap:12px;cursor:pointer;background:var(--bg);margin-bottom:14px;color:var(--fg)}
+.other{width:100%;text-align:left;font:inherit;border:1px dashed var(--line);border-radius:12px;padding:12px;display:flex;align-items:center;gap:12px;cursor:pointer;background:var(--bg);margin-bottom:14px;color:var(--fg)}
 .other:hover{border-color:var(--blue)}
 .other .plus{width:34px;height:34px;flex:0 0 34px;border-radius:9px;background:var(--soft);color:var(--blue);display:flex;align-items:center;justify-content:center}
 .other b{display:block;font-size:12.5px}
@@ -798,8 +798,8 @@ function picker(){
     <div class="pickhead"><h2>${t('connect')}</h2>
       <div class="searchbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
         <input class="search" id="q" type="search" placeholder="${t('search')}" value="${esc(S.q)}"></div></div>
-    <div class="other" data-other><span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span>
-      <span><b>${t('other')}</b><small>${t('otherSub')}</small></span></div>
+    <button class="other" data-other><span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span>
+      <span><b>${t('other')}</b><small>${t('otherSub')}</small></span></button>
     ${list.length ? `<div class="wgrid">${list.map(w=>`<button class="cell" data-w="${esc(w.n)}">${tile(w.n)}<span class="nm">${esc(w.n)}</span></button>`).join('')}</div>`
       : `<div class="empty">${t('none')}</div>`}
     <button class="back" data-home style="margin-top:18px">← ${t('home')}</button>
