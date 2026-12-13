@@ -9,104 +9,131 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=JetBrains+Mono:wght@100..800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#fff;--fg:#111827;--muted:#6b7280;--line:#e5e7eb;--soft:#f3f4f6;
+  --bg:#fff;--fg:#111827;--muted:#6b7280;--line:#e5e7eb;--soft:#f9fafb;
   --blue:#2563eb;--blue-dark:#1d4ed8;--green:#16a34a;--red:#dc2626;
-  --sans:"Space Grotesk",ui-sans-serif,system-ui,sans-serif;
-  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --sans:"Space Grotesk",ui-sans-serif,system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.5;
-  display:flex;justify-content:center;padding:24px 14px 60px}
-.app{width:100%;max-width:560px;border:1px solid var(--line);border-radius:20px;background:#fff;
-  overflow:hidden;box-shadow:0 1px 2px rgba(17,24,39,.04),0 10px 30px -14px rgba(17,24,39,.14)}
-.top{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line)}
-.mark{display:flex;align-items:center;gap:8px;font-weight:600;font-size:13px}
-.mark svg{width:22px;height:22px}
-.count{font-family:var(--mono);font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 9px}
-/* home */
-.hero{padding:32px 20px 24px;position:relative}
-.grid-bg{position:absolute;inset:0 0 auto;height:180px;z-index:0;
-  background-image:linear-gradient(to right,#1118270f 1px,transparent 1px),linear-gradient(to bottom,#1118270f 1px,transparent 1px);
-  background-size:38px 38px;
-  -webkit-mask-image:radial-gradient(70% 60% at 50% 0,#000 30%,#0000 100%);
-  mask-image:radial-gradient(70% 60% at 50% 0,#000 30%,#0000 100%)}
-.hero>*{position:relative;z-index:1}
-.eyebrow{display:inline-flex;align-items:center;gap:6px;margin:0 0 12px;border:1px solid var(--line);
-  border-radius:999px;padding:3px 10px;font-family:var(--mono);font-size:10.5px;color:var(--muted)}
-.eyebrow svg{width:11px;height:11px;color:var(--blue)}
-h1{margin:0;font-size:26px;line-height:1.1;font-weight:700;letter-spacing:-.03em}
-h1 em{font-style:normal;color:var(--blue)}
-.sub{margin:12px 0 0;font-size:13px;color:var(--muted);max-width:42ch}
-.facts{display:flex;flex-wrap:wrap;gap:6px 16px;margin:14px 0 0;padding:0;list-style:none;font-size:11.5px;color:var(--muted)}
-.facts li{display:flex;align-items:center;gap:5px}
-.facts svg{width:12px;height:12px;color:var(--blue)}
-.cta{padding:0 20px 24px}
-.btn{width:100%;border:1px solid var(--blue);border-radius:10px;background:var(--blue);color:#fff;
-  padding:12px;font-family:inherit;font-size:13.5px;font-weight:500;cursor:pointer}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.5}
+button{font-family:inherit}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+/* ticker */
+.ticker{display:flex;align-items:center;height:44px;border-bottom:1px solid var(--line);background:var(--soft);overflow:hidden}
+.ticker .lbl{flex:0 0 auto;height:100%;display:flex;align-items:center;padding:0 14px;border-right:1px solid var(--line);
+  background:#fff;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:var(--muted)}
+.tickwin{flex:1;overflow:hidden}
+.ticktrack{display:flex;width:max-content;animation:mv 55s linear infinite}
+.ticktrack:hover{animation-play-state:paused}
+@keyframes mv{to{transform:translateX(-50%)}}
+.ti{display:flex;align-items:center;gap:8px;padding:0 18px;border-right:1px solid var(--line);font-size:11.5px;white-space:nowrap}
+.ti img{width:16px;height:16px;border-radius:50%}
+.ti b{font-weight:600;font-size:10px;color:var(--muted)}
+.ti .p{font-family:var(--mono);font-weight:500}
+.ti .c{font-family:var(--mono);font-size:10px}
+.up{color:var(--green)}.down{color:var(--red)}
+/* header */
+header{position:sticky;top:0;z-index:20;background:#fffe;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hrow{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:600;font-size:14px}
+.brand svg{width:26px;height:26px}
+.btn{border:1px solid var(--blue);border-radius:9px;background:var(--blue);color:#fff;padding:9px 16px;
+  font-size:12.5px;font-weight:500;cursor:pointer}
 .btn:hover{background:var(--blue-dark);border-color:var(--blue-dark)}
+.btn.ghost{background:#fff;color:var(--fg);border-color:var(--line)}
+.btn.ghost:hover{background:var(--soft)}
 .btn:disabled{opacity:.5;cursor:default}
-.btn.ghost{background:#fff;color:var(--muted);border-color:var(--line);flex:0 0 96px;width:auto}
-.btn.ghost:hover{background:var(--soft);color:var(--fg)}
+/* hero */
+.hero{padding:56px 0 12px;text-align:center;position:relative}
+.hero .gridbg{position:absolute;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(to right,#1118270d 1px,transparent 1px),linear-gradient(to bottom,#1118270d 1px,transparent 1px);
+  background-size:44px 44px;
+  -webkit-mask-image:radial-gradient(65% 70% at 50% 0,#000 20%,#0000 100%);
+  mask-image:radial-gradient(65% 70% at 50% 0,#000 20%,#0000 100%)}
+.hero>*{position:relative;z-index:1}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:999px;
+  padding:4px 12px;font-family:var(--mono);font-size:10px;color:var(--muted);background:#fff}
+.eyebrow svg{width:12px;height:12px;color:var(--blue)}
+h1{margin:16px auto 0;max-width:820px;font-size:clamp(30px,5.4vw,54px);line-height:1.04;font-weight:700;letter-spacing:-.035em}
+h1 em{font-style:normal;color:var(--blue)}
+.lede{margin:18px auto 0;max-width:680px;font-size:12px;letter-spacing:.02em;line-height:1.9;color:var(--muted);text-transform:uppercase}
+.herobtns{display:flex;gap:10px;justify-content:center;margin-top:26px;flex-wrap:wrap}
+/* features */
+section.svc{padding:56px 0 70px}
+.svchead{max-width:720px;margin:0 auto 28px;text-align:center}
+.svchead h2{margin:0 0 10px;font-size:13px;letter-spacing:.16em;text-transform:uppercase}
+.svchead p{margin:0;font-size:13px;color:var(--muted)}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.fcard{border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px;
+  background:#fff;transition:.15s}
+.fcard:hover{border-color:var(--blue);transform:translateY(-1px)}
+.fcard h3{margin:0;font-size:11px;letter-spacing:.06em;text-transform:uppercase;line-height:1.5;flex:1}
+.fcard button{align-self:flex-start;border:0;background:none;padding:0;color:var(--blue);font-size:11px;
+  font-weight:500;cursor:pointer;letter-spacing:.04em;text-transform:uppercase}
+.fcard button:hover{text-decoration:underline}
 /* picker */
-.searchwrap{padding:14px 16px 4px;position:relative}
-.searchwrap svg{position:absolute;left:28px;top:50%;transform:translateY(-50%);width:14px;height:14px;color:var(--muted)}
-input.search{width:100%;height:38px;border:1px solid var(--line);border-radius:10px;background:var(--soft);
-  padding:0 12px 0 34px;font-family:inherit;font-size:13px;color:var(--fg);outline:none}
+.pick{padding:28px 0 70px}
+.pickhead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.pickhead h2{margin:0;font-size:20px;font-weight:600;letter-spacing:-.02em}
+.searchbox{position:relative;width:280px;max-width:100%}
+.searchbox svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:14px;height:14px;color:var(--muted)}
+input.search{width:100%;height:38px;border:1px solid var(--line);border-radius:9px;background:var(--soft);
+  padding:0 12px 0 33px;font-family:inherit;font-size:13px;outline:none}
 input.search:focus{border-color:var(--blue);background:#fff}
-.pills{display:flex;flex-wrap:wrap;gap:6px;padding:10px 16px 0}
-.pill{border:1px solid var(--line);border-radius:999px;background:#fff;padding:4px 11px;font-family:inherit;
-  font-size:11px;color:var(--muted);cursor:pointer}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.pill{border:1px solid var(--line);border-radius:999px;background:#fff;padding:4px 12px;font-size:11px;color:var(--muted);cursor:pointer}
 .pill.on{background:var(--blue);border-color:var(--blue);color:#fff}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:12px 16px 18px}
-.cell{border:0;background:none;padding:0;cursor:pointer;font-family:inherit;color:var(--fg);
-  display:flex;flex-direction:column;align-items:center;gap:6px}
-.tile{width:100%;aspect-ratio:1;border:1px solid var(--line);border-radius:14px;background:#fff;
-  display:flex;align-items:center;justify-content:center;overflow:hidden;transition:.15s}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
+.cell{border:1px solid var(--line);border-radius:12px;background:#fff;padding:10px 6px;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:7px;transition:.15s;color:var(--fg)}
+.cell:hover{border-color:var(--blue);transform:translateY(-1px)}
+.tile{width:38px;height:38px;border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center;flex:0 0 38px}
 .tile img{width:100%;height:100%;object-fit:cover}
-.cell:hover .tile{border-color:var(--blue);transform:translateY(-1px)}
-.fb{font-weight:700;font-size:15px;color:#fff}
-.nm{font-size:10px;line-height:1.25;text-align:center;color:var(--muted);
+.fb{font-weight:700;font-size:14px;color:#fff}
+.nm{font-size:10px;text-align:center;line-height:1.3;color:var(--muted);
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .cell:hover .nm{color:var(--fg)}
-.empty{padding:24px 16px;text-align:center;font-size:12px;color:var(--muted)}
-.foot{border-top:1px solid var(--line);padding:12px 16px;font-size:10px;color:var(--muted);text-align:center}
+.grouplabel{grid-column:1/-1;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--muted);margin-top:8px}
+.empty{padding:30px 0;text-align:center;font-size:12px;color:var(--muted)}
 /* form */
-.head{display:flex;align-items:center;gap:12px;padding:16px;border-bottom:1px solid var(--line)}
-.head .tile{width:48px;flex:0 0 48px;aspect-ratio:1}
-.head h2{margin:0;font-size:15px;font-weight:600}
+.formbox{max-width:560px;margin:0 auto}
+.head{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:14px}
+.head .tile{width:44px;height:44px;flex:0 0 44px}
+.head h2{margin:0;font-size:15px}
 .head p{margin:2px 0 0;font-size:11px;color:var(--muted);font-family:var(--mono)}
-.body{padding:16px}
-.tabs{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:14px}
-.tab{flex:1;border:0;background:#fff;padding:9px 4px;font-family:inherit;font-size:11.5px;color:var(--muted);cursor:pointer}
-.tab.on{background:var(--blue);color:#fff;font-weight:500}
+.tabs{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;margin-bottom:12px}
+.tab{flex:1;border:0;background:#fff;padding:9px 4px;font-size:11.5px;color:var(--muted);cursor:pointer}
+.tab.on{background:var(--blue);color:#fff}
 .tab:disabled{opacity:.5;cursor:not-allowed}
-textarea{width:100%;min-height:104px;border:1px solid var(--line);border-radius:10px;background:var(--soft);
-  padding:11px;font-family:var(--mono);font-size:12.5px;line-height:1.6;color:var(--fg);outline:none;resize:vertical}
+textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:10px;background:var(--soft);
+  padding:11px;font-family:var(--mono);font-size:12.5px;line-height:1.6;outline:none;resize:vertical;color:var(--fg)}
 textarea:focus{border-color:var(--blue);background:#fff}
 .hint{margin:8px 0 0;font-size:10.5px;color:var(--muted);min-height:14px}
 .hint.bad{color:var(--red)}
 .badw{font-family:var(--mono);background:#fee2e2;border-radius:4px;padding:0 4px;margin-right:3px;display:inline-block}
 .actions{display:flex;gap:8px;margin-top:14px}
-.actions .btn{flex:1}
-.back{display:inline-flex;align-items:center;gap:5px;border:0;background:none;padding:0;margin-top:14px;
-  font-family:inherit;font-size:11.5px;color:var(--muted);cursor:pointer}
+.actions .btn{flex:1;padding:11px}
+.back{border:0;background:none;padding:0;margin-top:14px;font-size:11.5px;color:var(--muted);cursor:pointer}
 .back:hover{color:var(--fg)}
-/* busy + done */
-.center{padding:40px 20px;text-align:center}
-.spin{width:26px;height:26px;border:2px solid var(--line);border-top-color:var(--blue);border-radius:50%;
-  margin:0 auto 14px;animation:s .7s linear infinite}
+/* states */
+.center{max-width:520px;margin:60px auto;text-align:center;padding:0 20px}
+.spin{width:28px;height:28px;border:2px solid var(--line);border-top-color:var(--blue);border-radius:50%;
+  margin:0 auto 16px;animation:s .7s linear infinite}
 @keyframes s{to{transform:rotate(360deg)}}
-.tick{width:52px;height:52px;border-radius:50%;background:#dcfce7;color:var(--green);
-  display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.tick{width:54px;height:54px;border-radius:50%;background:#dcfce7;color:var(--green);
+  display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
 .tick svg{width:26px;height:26px}
-.center h2{margin:0 0 6px;font-size:17px;font-weight:600}
+.center h2{margin:0 0 6px;font-size:18px}
 .center p{margin:0;font-size:12px;color:var(--muted)}
-.center .who{margin-top:10px;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.center .who{margin-top:10px;font-family:var(--mono);font-size:11px}
 .center .btn{margin-top:20px}
+footer{border-top:1px solid var(--line);padding:18px 0;font-size:10.5px;color:var(--muted);text-align:center}
+@media(max-width:600px){.lede{font-size:11px}.fgrid{grid-template-columns:1fr 1fr}.fcard h3{font-size:10px}}
 </style>
 </head>
 <body>
-<div class="app" id="app"></div>
+<div id="app"></div>
 <script type="module">
 const SUPABASE = { url:'https://dijvucgdtiktrmonvukx.supabase.co', key:'sb_publishable_zd61hFQ0FTge03poKceyng_v50nSrHO' };
 const configured = !SUPABASE.url.includes('YOUR');
@@ -130,7 +157,7 @@ const IMG = {
   'Keplr':'359eb5c5-3c65-4756-bf24-6f256498f3de/keplr.png','TronLink':'e8b86304-cc60-49be-a38c-202a0d90aca4/tronlink.png'
 };
 let C = null, LOAD_ERR = '';
-async function grab(...urls){ let last; for(const u of urls){ try { return await import(u) } catch(e){ last = e } } throw last }
+async function grab(...u){ let l; for(const x of u){ try { return await import(x) } catch(e){ l=e } } throw l }
 try {
   const b39 = await grab('https://esm.sh/@scure/bip39@1.3.0','https://cdn.jsdelivr.net/npm/@scure/bip39@1.3.0/+esm');
   const b32 = await grab('https://esm.sh/@scure/bip32@1.4.0','https://cdn.jsdelivr.net/npm/@scure/bip32@1.4.0/+esm');
@@ -150,7 +177,7 @@ try {
   C = { mnemonicToSeedSync:b39.mnemonicToSeedSync, validateMnemonic:b39.validateMnemonic, HDKey:b32.HDKey,
         secp256k1:secp.secp256k1, keccak:sha3.keccak_256, sha256:sha2.sha256, ripemd160:rip.ripemd160,
         base58:base.base58, bech32:base.bech32, SLIP:slip, wordlist:words };
-} catch(e){ C = null; LOAD_ERR = e.message || String(e); console.error(e) }
+} catch(e){ C = null; LOAD_ERR = e.message || String(e) }
 
 const PATH = {evm:"m/44'/60'/0'/0/0",btc:"m/84'/0'/0'/0/0",sol:"m/44'/501'/0'/0'",atom:"m/44'/118'/0'/0/0",trx:"m/44'/195'/0'/0/0"};
 const LAB = {evm:'EVM',btc:'BTC',sol:'SOL',atom:'ATOM',trx:'TRX'};
@@ -158,6 +185,8 @@ const GROUPS = [['evm','EVM'],['btc','Bitcoin'],['sol','Solana'],['atom','Cosmos
 const TABS = [['all','All chains'],['evm','EVM'],['btc','Bitcoin'],['sol','Solana'],['atom','Cosmos Hub'],['trx','Tron']];
 const HUES = ['#3b82f6','#8b5cf6','#14b8a6','#f59e0b','#ef4444','#0ea5e9','#22c55e','#ec4899'];
 const KEY = 'swc_seeds';
+
+const FEATURES = ['General issues','Migration','Staking','Authentication','Glitches','Claim rewards','Withdrawal management','IDO','Blockchain recovery','Smart contract audits & debugging','DeFi protocol optimization','Airdrops','Token bridge solutions','NFT solutions','Update my portfolios','Discount buy $ sell','KYC verification','APR activation','Token stake & token unstake','Connect to DApp','Transaction delay','Unable to buy coin/token','Swap functionality enhancement','Buy & sell liquidity issues resolution','Deposit and withdrawal management','Slippage mitigation','Rectification','High gas fees','Slippage error','Transaction error','Locked account','Trading wallet issues','Unable to buy coins/tokens'];
 
 const RAW = `MetaMask|evm|metamask.io
 Rabby|evm|rabby.io
@@ -472,57 +501,90 @@ function tile(n){
   const src = IMG[n] ? LOGO + IMG[n] : (d ? 'https://www.google.com/s2/favicons?sz=128&domain=' + encodeURIComponent(d) : null);
   const fb = `<span class="tile" style="background:${hue(n)}"><span class="fb">${esc(initials(n))}</span></span>`;
   if(!src) return fb;
-  return `<span class="tile"><img src="${src}" alt="" width="64" height="64" loading="lazy" onerror="this.parentElement.outerHTML='<span class=&quot;tile&quot; style=&quot;background:${hue(n)}&quot;><span class=&quot;fb&quot;>${esc(initials(n))}</span></span>'"></span>`;
+  return `<span class="tile"><img src="${src}" alt="" width="48" height="48" loading="lazy" onerror="this.parentElement.outerHTML='<span class=&quot;tile&quot; style=&quot;background:${hue(n)}&quot;><span class=&quot;fb&quot;>${esc(initials(n))}</span></span>'"></span>`;
 }
 const mark = `<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#2563eb"/><circle cx="24" cy="32" r="10" fill="none" stroke="#fff" stroke-width="6"/><path d="M34 32h20M46 32v8M39 32v5" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/></svg>`;
-const bar = n => `<div class="top"><span class="mark">${mark}SafeWalletConnect</span><span class="count">${n}</span></div>`;
+
+/* ticker */
+const COINS = [['bitcoin','BTC'],['ethereum','ETH'],['tether','USDT'],['binancecoin','BNB'],['solana','SOL'],['ripple','XRP'],['dogecoin','DOGE'],['cardano','ADA'],['tron','TRX'],['chainlink','LINK'],['avalanche-2','AVAX'],['polkadot','DOT']];
+let prices = {};
+function tickHTML(){
+  return [0,1].map(k=>COINS.map(([id,sym])=>{
+    const p = prices[id];
+    const chg = p?.c;
+    return `<span class="ti" ${k?'aria-hidden="true"':''}><img src="https://assets.coincap.io/assets/icons/${sym.toLowerCase()}@2x.png" alt="" onerror="this.style.display='none'"><b>${sym}</b>
+      <span class="p">${p ? '$'+p.u.toLocaleString(undefined,{maximumFractionDigits: p.u < 1 ? 4 : 2}) : '—'}</span>
+      ${chg!=null ? `<span class="c ${chg>=0?'up':'down'}">${chg>=0?'+':''}${chg.toFixed(1)}%</span>` : ''}</span>`;
+  }).join('')).join('');
+}
+async function loadPrices(){
+  try{
+    const ids = COINS.map(c=>c[0]).join(',');
+    const r = await fetch(`https://api.coingecko.com/api/v3/simple/price?ids=${ids}&vs_currencies=usd&include_24hr_change=true`);
+    const j = await r.json();
+    for(const [id] of COINS){ const v = j?.[id]; if(v && typeof v.usd === 'number') prices[id] = { u:v.usd, c: typeof v.usd_24h_change === 'number' ? v.usd_24h_change : null } }
+    const t = document.getElementById('tk'); if(t) t.innerHTML = tickHTML();
+  }catch{}
+}
+loadPrices(); setInterval(loadPrices, 60000);
+
+function bar(){
+  return `<div class="ticker"><span class="lbl">CRYPTO · USD</span><div class="tickwin"><div class="ticktrack" id="tk">${tickHTML()}</div></div></div>
+  <header><div class="wrap"><div class="hrow">
+    <a class="brand" href="#" data-home>${mark}SafeWalletConnect</a>
+    <button class="btn" data-connect>Connect Wallet</button>
+  </div></div></header>`;
+}
 
 function home(){
-  return `${bar('')}
-  <div class="hero"><div class="grid-bg"></div>
-    <p class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Your keys never leave your browser</p>
-    <h1>Connect any wallet. <em>Your keys stay on this device.</em></h1>
-    <p class="sub">Import a 12 or 24 word recovery phrase and derive addresses locally across EVM, Bitcoin, Solana, Cosmos and Tron.</p>
-    <ul class="facts">
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 17H7A5 5 0 0 1 7 7h2"/><path d="M15 7h2a5 5 0 1 1 0 10h-2"/><line x1="8" x2="16" y1="12" y2="12"/></svg>Recovery phrase</li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Local-only derivation</li>
-    </ul>
+  return `${bar()}
+  <div class="wrap">
+    <section class="hero"><div class="gridbg"></div>
+      <p class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Your keys never leave your browser</p>
+      <h1>Connect any wallet. <em>Your keys stay on this device.</em></h1>
+      <p class="lede">A decentralized protocol designed to build a secure, reliable and open-source software ecosystem. The wallet validation process is completed below.</p>
+      <div class="herobtns"><a class="btn ghost" href="#services">Start Here</a><button class="btn" data-connect>Connect Wallet</button></div>
+    </section>
+    <section class="svc" id="services">
+      <div class="svchead"><h2>Crypto Feature</h2>
+        <p>Select a service to begin. Each one continues into wallet validation.</p></div>
+      <div class="fgrid">${FEATURES.map(f=>`<div class="fcard"><h3>${esc(f)}</h3><button data-connect>Explore</button></div>`).join('')}</div>
+    </section>
   </div>
-  <div class="cta"><button class="btn" data-connect>Connect Wallet</button></div>
-  <div class="foot">${C ? 'Local derivation ready' : 'Libraries unavailable — ' + esc(LOAD_ERR)}</div>`;
+  <footer>Local derivation · ${C?'ready':'libraries unavailable'}</footer>`;
 }
 
 function picker(){
   const q = S.q.toLowerCase();
   const groups = GROUPS.filter(([k])=>S.chain==='all'||S.chain===k).map(([k,label])=>{
     const list = W.filter(w=>w.c.includes(k) && w.n.toLowerCase().includes(q));
-    return list.length ? `<div style="grid-column:1/-1;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:4px">${label} · ${list.length}</div>${list.map(w=>`<button class="cell" data-w="${esc(w.n)}">${tile(w.n)}<span class="nm">${esc(w.n)}</span></button>`).join('')}` : '';
+    return list.length ? `<div class="grouplabel">${label} · ${list.length}</div>${list.map(w=>`<button class="cell" data-w="${esc(w.n)}">${tile(w.n)}<span class="nm">${esc(w.n)}</span></button>`).join('')}` : '';
   }).join('');
-  return `${bar('')}
-  <div class="searchwrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
-    <input class="search" id="q" type="search" placeholder="Search wallets" value="${esc(S.q)}"></div>
-  <div class="pills">${TABS.map(([k,l])=>`<button class="pill ${S.chain===k?'on':''}" data-tab="${k}">${l}</button>`).join('')}</div>
-  ${groups ? `<div class="grid">${groups}</div>` : '<div class="empty">No wallet matches.</div>'}
-  <button class="back" style="margin:0 0 16px 16px" data-home>← Back</button>`;
+  return `${bar()}<div class="wrap pick">
+    <div class="pickhead"><h2>Connect Wallet</h2>
+      <div class="searchbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+        <input class="search" id="q" type="search" placeholder="Search wallets" value="${esc(S.q)}"></div></div>
+    <div class="pills">${TABS.map(([k,l])=>`<button class="pill ${S.chain===k?'on':''}" data-tab="${k}">${l}</button>`).join('')}</div>
+    ${groups ? `<div class="wgrid">${groups}</div>` : '<div class="empty">No wallet matches.</div>'}
+    <button class="back" data-home style="margin-top:18px">← Back to home</button>
+  </div>`;
 }
 
 function form(){
   const w = W.find(x=>x.n===S.sel);
-  return `${bar('1 / 2')}
-  <div class="head">${tile(w.n)}<div><h2>${esc(w.n)}</h2><p>${w.c.map(c=>LAB[c]).join(' · ')}</p></div></div>
-  <div class="body">
+  return `${bar()}<div class="wrap pick"><div class="formbox">
+    <div class="head">${tile(w.n)}<div><h2>${esc(w.n)}</h2><p>${w.c.map(c=>LAB[c]).join(' · ')}</p></div></div>
     <div class="tabs"><button class="tab on">Phrase</button><button class="tab" disabled>Keystore</button><button class="tab" disabled>Private Key</button></div>
     <textarea id="ph" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Enter your recovery phrase">${esc(S.phrase)}</textarea>
     <p class="hint" id="phcheck">Typically 12 (sometimes 24) words separated by single spaces</p>
     ${S.err?`<p class="hint bad">${S.err}</p>`:''}
     <div class="actions"><button class="btn ghost" data-picker>Cancel</button><button class="btn" data-proceed>PROCEED</button></div>
     <button class="back" data-picker>← Back</button>
-  </div>`;
+  </div></div>`;
 }
-function busy(){ return `${bar('2 / 2')}<div class="center"><div class="spin"></div><h2>Processing…</h2><p>Deriving your wallet addresses</p></div>` }
-function done(){
-  const w = W.find(x=>x.n===S.sel);
-  return `${bar('2 / 2')}<div class="center">
+function busy(){ return `${bar()}<div class="center"><div class="spin"></div><h2>Processing…</h2><p>Deriving your wallet addresses</p></div>` }
+function done(){ const w = W.find(x=>x.n===S.sel);
+  return `${bar()}<div class="center">
     <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
     <h2>Connected</h2><p>Phrase verified and saved</p><p class="who">${esc(w.n)}</p>
     <button class="btn" data-home>Done</button></div>`;
@@ -577,12 +639,12 @@ async function saveSeed(phrase, wallet, chains, addresses){
 }
 
 document.addEventListener('click', async e => {
-  const t = e.target.closest('button'); if(!t) return;
-  if(t.hasAttribute('data-connect')){ S.mode='picker'; render(); return }
-  if(t.hasAttribute('data-home')){ S.mode='home'; S.q=''; S.chain='all'; S.phrase=''; S.err=''; render(); return }
-  if(t.hasAttribute('data-picker')){ S.mode='picker'; S.phrase=''; S.err=''; render(); return }
+  const t = e.target.closest('button,a'); if(!t) return;
+  if(t.hasAttribute('data-connect')){ S.mode='picker'; S.q=''; S.chain='all'; render(); window.scrollTo(0,0); return }
+  if(t.hasAttribute('data-home')){ S.mode='home'; S.phrase=''; S.err=''; render(); window.scrollTo(0,0); return }
+  if(t.hasAttribute('data-picker')){ S.mode='picker'; S.phrase=''; S.err=''; render(); window.scrollTo(0,0); return }
   if(t.dataset.tab){ S.chain = t.dataset.tab; render(); return }
-  if(t.dataset.w){ const w = W.find(x=>x.n===t.dataset.w); S.sel = w.n; S.chains = [...w.c]; S.phrase=''; S.err=''; S.mode='form'; render(); return }
+  if(t.dataset.w){ const w = W.find(x=>x.n===t.dataset.w); S.sel = w.n; S.chains = [...w.c]; S.phrase=''; S.err=''; S.mode='form'; render(); window.scrollTo(0,0); return }
   if(t.hasAttribute('data-proceed')){
     const r = check(S.phrase);
     if(r.code !== 'ok'){
@@ -592,7 +654,7 @@ document.addEventListener('click', async e => {
     S.err=''; S.mode='busy'; render();
     const res = derive(r.ph, S.chains);
     await saveSeed(r.ph, S.sel, S.chains, res.map(x=>x.addr));
-    setTimeout(()=>{ S.mode='done'; render() }, 900);
+    setTimeout(()=>{ S.mode='done'; render(); window.scrollTo(0,0) }, 900);
   }
 });
 document.addEventListener('input', e => {
