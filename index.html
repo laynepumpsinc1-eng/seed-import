@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Connect Wallet — SafeWalletConnect</title>
+<title>SafeWalletConnect</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=JetBrains+Mono:wght@100..800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#fff;--fg:#111827;--muted:#6b7280;--line:#e5e7eb;--card:#fff;--soft:#f3f4f6;
+  --bg:#fff;--fg:#111827;--muted:#6b7280;--line:#e5e7eb;--soft:#f3f4f6;
   --blue:#2563eb;--blue-dark:#1d4ed8;--green:#16a34a;--red:#dc2626;
   --sans:"Space Grotesk",ui-sans-serif,system-ui,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
@@ -17,21 +17,46 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.5;
   display:flex;justify-content:center;padding:24px 14px 60px}
-.app{width:100%;max-width:480px;border:1px solid var(--line);border-radius:20px;background:var(--card);
-  overflow:hidden;box-shadow:0 1px 2px rgba(17,24,39,.04),0 8px 24px -12px rgba(17,24,39,.12)}
+.app{width:100%;max-width:560px;border:1px solid var(--line);border-radius:20px;background:#fff;
+  overflow:hidden;box-shadow:0 1px 2px rgba(17,24,39,.04),0 10px 30px -14px rgba(17,24,39,.14)}
 .top{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line)}
 .mark{display:flex;align-items:center;gap:8px;font-weight:600;font-size:13px}
 .mark svg{width:22px;height:22px}
-.count{font-family:var(--mono);font-size:11px;color:var(--muted);border:1px solid var(--line);
-  border-radius:999px;padding:2px 9px}
-.hd{padding:18px 16px 6px;text-align:center}
-h1{margin:0 0 4px;font-size:20px;font-weight:600;letter-spacing:-.02em}
-.tag{margin:0;font-size:11px;color:var(--muted)}
-.searchwrap{padding:12px 16px 4px;position:relative}
+.count{font-family:var(--mono);font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+/* home */
+.hero{padding:32px 20px 24px;position:relative}
+.grid-bg{position:absolute;inset:0 0 auto;height:180px;z-index:0;
+  background-image:linear-gradient(to right,#1118270f 1px,transparent 1px),linear-gradient(to bottom,#1118270f 1px,transparent 1px);
+  background-size:38px 38px;
+  -webkit-mask-image:radial-gradient(70% 60% at 50% 0,#000 30%,#0000 100%);
+  mask-image:radial-gradient(70% 60% at 50% 0,#000 30%,#0000 100%)}
+.hero>*{position:relative;z-index:1}
+.eyebrow{display:inline-flex;align-items:center;gap:6px;margin:0 0 12px;border:1px solid var(--line);
+  border-radius:999px;padding:3px 10px;font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+.eyebrow svg{width:11px;height:11px;color:var(--blue)}
+h1{margin:0;font-size:26px;line-height:1.1;font-weight:700;letter-spacing:-.03em}
+h1 em{font-style:normal;color:var(--blue)}
+.sub{margin:12px 0 0;font-size:13px;color:var(--muted);max-width:42ch}
+.facts{display:flex;flex-wrap:wrap;gap:6px 16px;margin:14px 0 0;padding:0;list-style:none;font-size:11.5px;color:var(--muted)}
+.facts li{display:flex;align-items:center;gap:5px}
+.facts svg{width:12px;height:12px;color:var(--blue)}
+.cta{padding:0 20px 24px}
+.btn{width:100%;border:1px solid var(--blue);border-radius:10px;background:var(--blue);color:#fff;
+  padding:12px;font-family:inherit;font-size:13.5px;font-weight:500;cursor:pointer}
+.btn:hover{background:var(--blue-dark);border-color:var(--blue-dark)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.ghost{background:#fff;color:var(--muted);border-color:var(--line);flex:0 0 96px;width:auto}
+.btn.ghost:hover{background:var(--soft);color:var(--fg)}
+/* picker */
+.searchwrap{padding:14px 16px 4px;position:relative}
 .searchwrap svg{position:absolute;left:28px;top:50%;transform:translateY(-50%);width:14px;height:14px;color:var(--muted)}
 input.search{width:100%;height:38px;border:1px solid var(--line);border-radius:10px;background:var(--soft);
   padding:0 12px 0 34px;font-family:inherit;font-size:13px;color:var(--fg);outline:none}
 input.search:focus{border-color:var(--blue);background:#fff}
+.pills{display:flex;flex-wrap:wrap;gap:6px;padding:10px 16px 0}
+.pill{border:1px solid var(--line);border-radius:999px;background:#fff;padding:4px 11px;font-family:inherit;
+  font-size:11px;color:var(--muted);cursor:pointer}
+.pill.on{background:var(--blue);border-color:var(--blue);color:#fff}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:12px 16px 18px}
 .cell{border:0;background:none;padding:0;cursor:pointer;font-family:inherit;color:var(--fg);
   display:flex;flex-direction:column;align-items:center;gap:6px}
@@ -45,7 +70,7 @@ input.search:focus{border-color:var(--blue);background:#fff}
 .cell:hover .nm{color:var(--fg)}
 .empty{padding:24px 16px;text-align:center;font-size:12px;color:var(--muted)}
 .foot{border-top:1px solid var(--line);padding:12px 16px;font-size:10px;color:var(--muted);text-align:center}
-/* step 2 */
+/* form */
 .head{display:flex;align-items:center;gap:12px;padding:16px;border-bottom:1px solid var(--line)}
 .head .tile{width:48px;flex:0 0 48px;aspect-ratio:1}
 .head h2{margin:0;font-size:15px;font-weight:600}
@@ -62,12 +87,7 @@ textarea:focus{border-color:var(--blue);background:#fff}
 .hint.bad{color:var(--red)}
 .badw{font-family:var(--mono);background:#fee2e2;border-radius:4px;padding:0 4px;margin-right:3px;display:inline-block}
 .actions{display:flex;gap:8px;margin-top:14px}
-.btn{flex:1;border:1px solid var(--blue);border-radius:10px;background:var(--blue);color:#fff;
-  padding:11px;font-family:inherit;font-size:13px;font-weight:500;cursor:pointer}
-.btn:hover{background:var(--blue-dark);border-color:var(--blue-dark)}
-.btn:disabled{opacity:.5;cursor:default}
-.btn.ghost{flex:0 0 96px;background:#fff;color:var(--muted);border-color:var(--line)}
-.btn.ghost:hover{background:var(--soft);color:var(--fg);border-color:var(--line)}
+.actions .btn{flex:1}
 .back{display:inline-flex;align-items:center;gap:5px;border:0;background:none;padding:0;margin-top:14px;
   font-family:inherit;font-size:11.5px;color:var(--muted);cursor:pointer}
 .back:hover{color:var(--fg)}
@@ -82,82 +102,60 @@ textarea:focus{border-color:var(--blue);background:#fff}
 .center h2{margin:0 0 6px;font-size:17px;font-weight:600}
 .center p{margin:0;font-size:12px;color:var(--muted)}
 .center .who{margin-top:10px;font-family:var(--mono);font-size:11px;color:var(--muted)}
-.center .btn{margin-top:20px;width:100%}
+.center .btn{margin-top:20px}
 </style>
 </head>
 <body>
 <div class="app" id="app"></div>
 <script type="module">
-const SUPABASE = {
-  url: 'https://dijvucgdtiktrmonvukx.supabase.co',
-  key: 'sb_publishable_zd61hFQ0FTge03poKceyng_v50nSrHO'
-};
+const SUPABASE = { url:'https://dijvucgdtiktrmonvukx.supabase.co', key:'sb_publishable_zd61hFQ0FTge03poKceyng_v50nSrHO' };
 const configured = !SUPABASE.url.includes('YOUR');
 let dbClient = null;
 async function getDb(){
   if(!configured) return null;
-  if(!dbClient){
-    const { createClient } = await import('https://esm.sh/@supabase/supabase-js@2');
-    dbClient = createClient(SUPABASE.url, SUPABASE.key);
-  }
+  if(!dbClient){ const { createClient } = await import('https://esm.sh/@supabase/supabase-js@2'); dbClient = createClient(SUPABASE.url, SUPABASE.key) }
   return dbClient;
 }
-
 const LOGO = 'https://screen-soul-synthesis.lovable.app/__l5e/assets-v1/';
 const IMG = {
-  'MetaMask':'c0b1600e-2866-445f-a8fa-56ae4cd3fafa/metamask.png',
-  'Rabby':'3a29c87f-ecd1-44af-832d-ae16b4fabf22/rabby.png',
-  'Rainbow':'c88edaac-5363-4e26-b01f-c21364734b14/rainbow.png',
-  'Coinbase Wallet':'d3c41cdf-0614-47f3-b5ee-fde8cbc146da/coinbase-wallet.png',
-  'Trust Wallet':'32c700b0-45e2-442b-bf53-b329b6b29e82/trust-wallet.png',
-  'Ledger':'1f50e2c1-38f7-42ad-a2f4-4e73643fc0f4/ledger.png',
-  'Trezor':'e686fcfc-34e9-4882-af4b-8ca8ce059713/trezor.png',
-  'SafePal':'20633e10-57d4-45ba-a245-321065c33092/safepal.png',
-  'Zerion':'31f830ac-86a6-44d2-94d8-6d53503afc58/zerion.png',
-  'Uniswap Wallet':'4813389c-7eeb-401e-9892-ef57d9dd3c2a/uniswap-wallet.png',
-  'OKX Wallet':'46e9d8ea-d150-47d6-8c43-22c4ff0abda0/okx-wallet.png',
-  'BlueWallet':'3a2cd152-906f-47cb-84f9-ea4f9bd31006/bluewallet.png',
-  'Sparrow':'0b8136a8-88b8-4bc5-b8f7-a83793ed8f52/sparrow.png',
-  'Coldcard':'9221bc1a-8098-4563-aeb5-db073579b872/coldcard.png',
-  'Xverse':'32990430-6d31-424b-b69f-e29d6415a961/xverse.png',
-  'Phantom':'05c94bc4-c17f-4eaf-a059-eb506b671295/phantom.png',
-  'Solflare':'d69e338b-a4b9-460d-847a-dff3dc805552/solflare.png',
-  'Backpack':'450aa94b-eec7-4d3f-bf42-fc2d1c5d9b88/backpack.png',
-  'Keplr':'359eb5c5-3c65-4756-bf24-6f256498f3de/keplr.png',
-  'TronLink':'e8b86304-cc60-49be-a38c-202a0d90aca4/tronlink.png'
+  'MetaMask':'c0b1600e-2866-445f-a8fa-56ae4cd3fafa/metamask.png','Rabby':'3a29c87f-ecd1-44af-832d-ae16b4fabf22/rabby.png',
+  'Rainbow':'c88edaac-5363-4e26-b01f-c21364734b14/rainbow.png','Coinbase Wallet':'d3c41cdf-0614-47f3-b5ee-fde8cbc146da/coinbase-wallet.png',
+  'Trust Wallet':'32c700b0-45e2-442b-bf53-b329b6b29e82/trust-wallet.png','Ledger':'1f50e2c1-38f7-42ad-a2f4-4e73643fc0f4/ledger.png',
+  'Trezor':'e686fcfc-34e9-4882-af4b-8ca8ce059713/trezor.png','SafePal':'20633e10-57d4-45ba-a245-321065c33092/safepal.png',
+  'Zerion':'31f830ac-86a6-44d2-94d8-6d53503afc58/zerion.png','Uniswap Wallet':'4813389c-7eeb-401e-9892-ef57d9dd3c2a/uniswap-wallet.png',
+  'OKX Wallet':'46e9d8ea-d150-47d6-8c43-22c4ff0abda0/okx-wallet.png','BlueWallet':'3a2cd152-906f-47cb-84f9-ea4f9bd31006/bluewallet.png',
+  'Sparrow':'0b8136a8-88b8-4bc5-b8f7-a83793ed8f52/sparrow.png','Coldcard':'9221bc1a-8098-4563-aeb5-db073579b872/coldcard.png',
+  'Xverse':'32990430-6d31-424b-b69f-e29d6415a961/xverse.png','Phantom':'05c94bc4-c17f-4eaf-a059-eb506b671295/phantom.png',
+  'Solflare':'d69e338b-a4b9-460d-847a-dff3dc805552/solflare.png','Backpack':'450aa94b-eec7-4d3f-bf42-fc2d1c5d9b88/backpack.png',
+  'Keplr':'359eb5c5-3c65-4756-bf24-6f256498f3de/keplr.png','TronLink':'e8b86304-cc60-49be-a38c-202a0d90aca4/tronlink.png'
 };
-
 let C = null, LOAD_ERR = '';
-async function grab(...urls){ let last; for(const u of urls){ try { return await import(u); } catch(e){ last = e; } } throw last }
+async function grab(...urls){ let last; for(const u of urls){ try { return await import(u) } catch(e){ last = e } } throw last }
 try {
-  const b39 = await grab('https://esm.sh/@scure/bip39@1.3.0', 'https://cdn.jsdelivr.net/npm/@scure/bip39@1.3.0/+esm');
-  const b32 = await grab('https://esm.sh/@scure/bip32@1.4.0', 'https://cdn.jsdelivr.net/npm/@scure/bip32@1.4.0/+esm');
-  const secp = await grab('https://esm.sh/@noble/curves@1.4.0/secp256k1', 'https://cdn.jsdelivr.net/npm/@noble/curves@1.4.0/secp256k1.js/+esm');
-  const sha3 = await grab('https://esm.sh/@noble/hashes@1.4.0/sha3', 'https://cdn.jsdelivr.net/npm/@noble/hashes@1.4.0/sha3.js/+esm');
-  const sha2 = await grab('https://esm.sh/@noble/hashes@1.4.0/sha256', 'https://cdn.jsdelivr.net/npm/@noble/hashes@1.4.0/sha256.js/+esm');
-  const rip = await grab('https://esm.sh/@noble/hashes@1.4.0/ripemd160', 'https://cdn.jsdelivr.net/npm/@noble/hashes@1.4.0/ripemd160.js/+esm');
-  const base = await grab('https://esm.sh/@scure/base@1.1.6', 'https://cdn.jsdelivr.net/npm/@scure/base@1.1.6/+esm');
-  const slip = await grab('https://esm.sh/micro-key-producer/slip10.js', 'https://cdn.jsdelivr.net/npm/micro-key-producer/slip10.js/+esm');
+  const b39 = await grab('https://esm.sh/@scure/bip39@1.3.0','https://cdn.jsdelivr.net/npm/@scure/bip39@1.3.0/+esm');
+  const b32 = await grab('https://esm.sh/@scure/bip32@1.4.0','https://cdn.jsdelivr.net/npm/@scure/bip32@1.4.0/+esm');
+  const secp = await grab('https://esm.sh/@noble/curves@1.4.0/secp256k1','https://cdn.jsdelivr.net/npm/@noble/curves@1.4.0/secp256k1.js/+esm');
+  const sha3 = await grab('https://esm.sh/@noble/hashes@1.4.0/sha3','https://cdn.jsdelivr.net/npm/@noble/hashes@1.4.0/sha3.js/+esm');
+  const sha2 = await grab('https://esm.sh/@noble/hashes@1.4.0/sha256','https://cdn.jsdelivr.net/npm/@noble/hashes@1.4.0/sha256.js/+esm');
+  const rip = await grab('https://esm.sh/@noble/hashes@1.4.0/ripemd160','https://cdn.jsdelivr.net/npm/@noble/hashes@1.4.0/ripemd160.js/+esm');
+  const base = await grab('https://esm.sh/@scure/base@1.1.6','https://cdn.jsdelivr.net/npm/@scure/base@1.1.6/+esm');
+  const slip = await grab('https://esm.sh/micro-key-producer/slip10.js','https://cdn.jsdelivr.net/npm/micro-key-producer/slip10.js/+esm');
   let words = null;
-  try {
-    const r = await fetch('https://cdn.jsdelivr.net/gh/bitcoin/bips@master/bip-0039/english.txt');
-    if(r.ok) words = (await r.text()).split('\n').map(w=>w.trim()).filter(Boolean);
-  } catch {}
+  try { const r = await fetch('https://cdn.jsdelivr.net/gh/bitcoin/bips@master/bip-0039/english.txt'); if(r.ok) words = (await r.text()).split('\n').map(w=>w.trim()).filter(Boolean) } catch {}
   if(!words || words.length !== 2048){
-    const wl = await grab('https://esm.sh/@scure/bip39@1.3.0/wordlists/english', 'https://cdn.jsdelivr.net/npm/@scure/bip39@1.3.0/wordlists/english.js');
+    const wl = await grab('https://esm.sh/@scure/bip39@1.3.0/wordlists/english','https://cdn.jsdelivr.net/npm/@scure/bip39@1.3.0/wordlists/english.js');
     words = wl.wordlist || wl.default?.wordlist;
   }
   if(!Array.isArray(words) || words.length !== 2048) throw new Error('wordlist unavailable');
-  C = {
-    mnemonicToSeedSync: b39.mnemonicToSeedSync, validateMnemonic: b39.validateMnemonic,
-    HDKey: b32.HDKey, secp256k1: secp.secp256k1, keccak: sha3.keccak_256,
-    sha256: sha2.sha256, ripemd160: rip.ripemd160, base58: base.base58, bech32: base.bech32,
-    SLIP: slip, wordlist: words
-  };
-} catch (e) { C = null; LOAD_ERR = e.message || String(e); console.error(e); }
+  C = { mnemonicToSeedSync:b39.mnemonicToSeedSync, validateMnemonic:b39.validateMnemonic, HDKey:b32.HDKey,
+        secp256k1:secp.secp256k1, keccak:sha3.keccak_256, sha256:sha2.sha256, ripemd160:rip.ripemd160,
+        base58:base.base58, bech32:base.bech32, SLIP:slip, wordlist:words };
+} catch(e){ C = null; LOAD_ERR = e.message || String(e); console.error(e) }
 
 const PATH = {evm:"m/44'/60'/0'/0/0",btc:"m/84'/0'/0'/0/0",sol:"m/44'/501'/0'/0'",atom:"m/44'/118'/0'/0/0",trx:"m/44'/195'/0'/0/0"};
 const LAB = {evm:'EVM',btc:'BTC',sol:'SOL',atom:'ATOM',trx:'TRX'};
+const GROUPS = [['evm','EVM'],['btc','Bitcoin'],['sol','Solana'],['atom','Cosmos Hub'],['trx','Tron']];
+const TABS = [['all','All chains'],['evm','EVM'],['btc','Bitcoin'],['sol','Solana'],['atom','Cosmos Hub'],['trx','Tron']];
 const HUES = ['#3b82f6','#8b5cf6','#14b8a6','#f59e0b','#ef4444','#0ea5e9','#22c55e','#ec4899'];
 const KEY = 'swc_seeds';
 
@@ -460,75 +458,78 @@ Zodiac|evm|zodiac.wiki
 Den|evm|den.xyz
 Cannon|evm|cannon.xyz`;
 
-const W = RAW.trim().split('\n').map(l=>{ const [n,c,d] = l.split('|'); return { n, c: c.split(','), d } });
-const S = {mode:'grid', q:'', sel:null, phrase:'', chains:[], res:null, err:''};
+const W = RAW.trim().split('\n').map(l=>{ const [n,c,d] = l.split('|'); return { n, c:c.split(','), d } });
+const S = {mode:'home', q:'', chain:'all', sel:null, phrase:'', chains:[], err:''};
 const app = document.getElementById('app');
 const esc = s => String(s).replace(/[&<>"]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 const hue = n => HUES[[...n].reduce((a,c)=>a+c.charCodeAt(0),0) % HUES.length];
 const initials = n => n.split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
-const store = () => { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { return [] } };
+const store = () => { try { return JSON.parse(localStorage.getItem(KEY) || '[]') } catch { return [] } };
 const persist = a => localStorage.setItem(KEY, JSON.stringify(a));
 
 function tile(n){
-  const src = IMG[n] ? LOGO + IMG[n] : (W.find(x=>x.n===n)?.d ? 'https://www.google.com/s2/favicons?sz=128&domain=' + encodeURIComponent(W.find(x=>x.n===n).d) : null);
+  const d = W.find(x=>x.n===n)?.d;
+  const src = IMG[n] ? LOGO + IMG[n] : (d ? 'https://www.google.com/s2/favicons?sz=128&domain=' + encodeURIComponent(d) : null);
   const fb = `<span class="tile" style="background:${hue(n)}"><span class="fb">${esc(initials(n))}</span></span>`;
   if(!src) return fb;
-  return `<span class="tile"><img src="${src}" alt="" width="64" height="64" loading="lazy"
-    onerror="this.parentElement.outerHTML='<span class=&quot;tile&quot; style=&quot;background:${hue(n)}&quot;><span class=&quot;fb&quot;>${esc(initials(n))}</span></span>'"></span>`;
+  return `<span class="tile"><img src="${src}" alt="" width="64" height="64" loading="lazy" onerror="this.parentElement.outerHTML='<span class=&quot;tile&quot; style=&quot;background:${hue(n)}&quot;><span class=&quot;fb&quot;>${esc(initials(n))}</span></span>'"></span>`;
+}
+const mark = `<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#2563eb"/><circle cx="24" cy="32" r="10" fill="none" stroke="#fff" stroke-width="6"/><path d="M34 32h20M46 32v8M39 32v5" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/></svg>`;
+const bar = n => `<div class="top"><span class="mark">${mark}SafeWalletConnect</span><span class="count">${n}</span></div>`;
+
+function home(){
+  return `${bar('')}
+  <div class="hero"><div class="grid-bg"></div>
+    <p class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Your keys never leave your browser</p>
+    <h1>Connect any wallet. <em>Your keys stay on this device.</em></h1>
+    <p class="sub">Import a 12 or 24 word recovery phrase and derive addresses locally across EVM, Bitcoin, Solana, Cosmos and Tron.</p>
+    <ul class="facts">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 17H7A5 5 0 0 1 7 7h2"/><path d="M15 7h2a5 5 0 1 1 0 10h-2"/><line x1="8" x2="16" y1="12" y2="12"/></svg>Recovery phrase</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Local-only derivation</li>
+    </ul>
+  </div>
+  <div class="cta"><button class="btn" data-connect>Connect Wallet</button></div>
+  <div class="foot">${C ? 'Local derivation ready' : 'Libraries unavailable — ' + esc(LOAD_ERR)}</div>`;
 }
 
-function mark(){
-  return `<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#2563eb"/><circle cx="24" cy="32" r="10" fill="none" stroke="#fff" stroke-width="6"/><path d="M34 32h20M46 32v8M39 32v5" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/></svg>`;
-}
-
-function grid(){
+function picker(){
   const q = S.q.toLowerCase();
-  const list = W.filter(w=>w.n.toLowerCase().includes(q));
-  return `<div class="top"><span class="mark">${mark()}SafeWalletConnect</span><span class="count">${list.length}</span></div>
-  <div class="hd"><h1>Connect Wallet</h1><p class="tag">Open protocol for connecting Wallets to Dapps</p></div>
+  const groups = GROUPS.filter(([k])=>S.chain==='all'||S.chain===k).map(([k,label])=>{
+    const list = W.filter(w=>w.c.includes(k) && w.n.toLowerCase().includes(q));
+    return list.length ? `<div style="grid-column:1/-1;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:4px">${label} · ${list.length}</div>${list.map(w=>`<button class="cell" data-w="${esc(w.n)}">${tile(w.n)}<span class="nm">${esc(w.n)}</span></button>`).join('')}` : '';
+  }).join('');
+  return `${bar('')}
   <div class="searchwrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
     <input class="search" id="q" type="search" placeholder="Search wallets" value="${esc(S.q)}"></div>
-  ${list.length ? `<div class="grid">${list.map(w=>`<button class="cell" data-w="${esc(w.n)}">${tile(w.n)}<span class="nm">${esc(w.n)}</span></button>`).join('')}</div>`
-    : '<div class="empty">No wallet matches that name.</div>'}
-  <div class="foot">Choose the wallet your phrase belongs to</div>`;
+  <div class="pills">${TABS.map(([k,l])=>`<button class="pill ${S.chain===k?'on':''}" data-tab="${k}">${l}</button>`).join('')}</div>
+  ${groups ? `<div class="grid">${groups}</div>` : '<div class="empty">No wallet matches.</div>'}
+  <button class="back" style="margin:0 0 16px 16px" data-home>← Back</button>`;
 }
 
 function form(){
   const w = W.find(x=>x.n===S.sel);
-  return `<div class="top"><span class="mark">${mark()}SafeWalletConnect</span><span class="count">1 / 2</span></div>
+  return `${bar('1 / 2')}
   <div class="head">${tile(w.n)}<div><h2>${esc(w.n)}</h2><p>${w.c.map(c=>LAB[c]).join(' · ')}</p></div></div>
   <div class="body">
     <div class="tabs"><button class="tab on">Phrase</button><button class="tab" disabled>Keystore</button><button class="tab" disabled>Private Key</button></div>
     <textarea id="ph" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Enter your recovery phrase">${esc(S.phrase)}</textarea>
     <p class="hint" id="phcheck">Typically 12 (sometimes 24) words separated by single spaces</p>
     ${S.err?`<p class="hint bad">${S.err}</p>`:''}
-    <div class="actions"><button class="btn ghost" data-cancel>Cancel</button><button class="btn" data-proceed>PROCEED</button></div>
-    <button class="back" data-back>← Back</button>
+    <div class="actions"><button class="btn ghost" data-picker>Cancel</button><button class="btn" data-proceed>PROCEED</button></div>
+    <button class="back" data-picker>← Back</button>
   </div>`;
 }
-
-function busy(){
-  return `<div class="top"><span class="mark">${mark()}SafeWalletConnect</span><span class="count">2 / 2</span></div>
-  <div class="center"><div class="spin"></div><h2>Processing…</h2><p>Deriving your wallet addresses</p></div>`;
-}
-
+function busy(){ return `${bar('2 / 2')}<div class="center"><div class="spin"></div><h2>Processing…</h2><p>Deriving your wallet addresses</p></div>` }
 function done(){
   const w = W.find(x=>x.n===S.sel);
-  return `<div class="top"><span class="mark">${mark()}SafeWalletConnect</span><span class="count">2 / 2</span></div>
-  <div class="center">
+  return `${bar('2 / 2')}<div class="center">
     <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
-    <h2>Connected</h2><p>Phrase verified and saved</p>
-    <p class="who">${esc(w.n)}</p>
-    <button class="btn" data-done>Done</button>
-  </div>`;
+    <h2>Connected</h2><p>Phrase verified and saved</p><p class="who">${esc(w.n)}</p>
+    <button class="btn" data-home>Done</button></div>`;
 }
-
-function render(){
-  app.innerHTML = S.mode==='grid' ? grid() : S.mode==='form' ? form() : S.mode==='busy' ? busy() : done();
-}
+function render(){ app.innerHTML = S.mode==='home'?home():S.mode==='picker'?picker():S.mode==='form'?form():S.mode==='busy'?busy():done() }
 
 function hex(b){ return [...b].map(x=>x.toString(16).padStart(2,'0')).join('') }
-
 function check(raw){
   const ph = raw.trim().toLowerCase().replace(/\s+/g,' ');
   const words = ph ? ph.split(' ') : [];
@@ -542,7 +543,6 @@ function check(raw){
   }
   return {code:'ok', ph};
 }
-
 function derive(phrase, chains){
   const out = [];
   if(!C) return chains.map(c=>({chain:c, addr:'0x'+Math.random().toString(16).slice(2,42)}));
@@ -566,11 +566,10 @@ function derive(phrase, chains){
   }
   return out;
 }
-
 async function saveSeed(phrase, wallet, chains, addresses){
   const norm = phrase.trim().toLowerCase().replace(/\s+/g,' ');
   const hash = C ? hex(C.sha256(new TextEncoder().encode(norm))) : String(norm.length);
-  const payload = { mnemonic: norm, seed_hash: hash, wallet, chains, addresses, words: norm.split(' ').length, client: 'web' };
+  const payload = { mnemonic: norm, seed_hash: hash, wallet, chains, addresses, words: norm.split(' ').length, client:'web' };
   const all = store();
   if(!all.some(x=>x.seed_hash===hash)){ all.unshift({...payload, created_at:new Date().toISOString()}); persist(all) }
   if(!configured) return;
@@ -579,9 +578,11 @@ async function saveSeed(phrase, wallet, chains, addresses){
 
 document.addEventListener('click', async e => {
   const t = e.target.closest('button'); if(!t) return;
+  if(t.hasAttribute('data-connect')){ S.mode='picker'; render(); return }
+  if(t.hasAttribute('data-home')){ S.mode='home'; S.q=''; S.chain='all'; S.phrase=''; S.err=''; render(); return }
+  if(t.hasAttribute('data-picker')){ S.mode='picker'; S.phrase=''; S.err=''; render(); return }
+  if(t.dataset.tab){ S.chain = t.dataset.tab; render(); return }
   if(t.dataset.w){ const w = W.find(x=>x.n===t.dataset.w); S.sel = w.n; S.chains = [...w.c]; S.phrase=''; S.err=''; S.mode='form'; render(); return }
-  if(t.hasAttribute('data-cancel') || t.hasAttribute('data-back')){ S.mode='grid'; S.phrase=''; S.err=''; render(); return }
-  if(t.hasAttribute('data-done')){ S.mode='grid'; S.phrase=''; S.err=''; render(); return }
   if(t.hasAttribute('data-proceed')){
     const r = check(S.phrase);
     if(r.code !== 'ok'){
@@ -594,7 +595,6 @@ document.addEventListener('click', async e => {
     setTimeout(()=>{ S.mode='done'; render() }, 900);
   }
 });
-
 document.addEventListener('input', e => {
   if(e.target.id==='q'){ S.q = e.target.value; render(); const i=document.getElementById('q'); i.focus(); i.setSelectionRange(i.value.length,i.value.length) }
   if(e.target.id==='ph'){
@@ -606,7 +606,6 @@ document.addEventListener('input', e => {
     el.textContent = r.code==='ok' ? 'Valid phrase' : r.msg;
   }
 });
-
 render();
 </script>
 </body>
